@@ -103,6 +103,10 @@ Use `patch` for fixes and dependency updates, `minor` for features. Never edit `
 - Known unresolved audit items: `picomatch` (no patched release yet) and `minimatch` (dev tooling only). Recheck with `bun audit`.
 - Security reports go to miguel@zandome.dev (see `SECURITY.md`).
 
+## Agent skills
+
+Project skills live in `.agents/skills/` (symlinked from `.claude/skills/`) and are locked in `skills-lock.json`: `agent-browser`, `frontend-design`, `web-design-guidelines` and `seo-audit`. They are third-party: do not edit them by hand, update them with `npx skills update` and review the diff. The design tokens take precedence over anything `frontend-design` suggests.
+
 ## Style
 
 - `.oxfmtrc.json`, `.oxlintrc.json` and `eslint.config.mjs` are the source of truth; do not hand-format. Run `bun run format:fix:all` and `bun run lint:fix:all`.

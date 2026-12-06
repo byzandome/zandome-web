@@ -9,7 +9,16 @@
     "browser": true,
     "node": true
   },
-  "ignorePatterns": ["public", "dist", "coverage", ".astro", ".vercel", ".worktrees"],
+  "ignorePatterns": [
+    "public",
+    "dist",
+    "coverage",
+    ".astro",
+    ".vercel",
+    ".worktrees",
+    ".agents",
+    ".claude"
+  ],
   "rules": {
     "constructor-super": "error",
     "for-direction": "error",

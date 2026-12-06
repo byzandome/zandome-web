@@ -22,6 +22,9 @@
     ".husky/",
     ".vscode/",
     ".worktrees/",
+    ".agents/",
+    ".claude/",
+    "skills-lock.json",
     "src/styles/tokens/",
     "public/site.webmanifest"
   ],

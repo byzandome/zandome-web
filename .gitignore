@@ -23,3 +23,6 @@ pnpm-debug.log*
 
 # git worktrees
 .worktrees/
+
+# local Claude Code settings
+.claude/settings.local.json
