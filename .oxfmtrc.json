@@ -1,0 +1,33 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "semi": true,
+  "trailingComma": "all",
+  "singleQuote": true,
+  "arrowParens": "always",
+  "jsxSingleQuote": false,
+  "printWidth": 100,
+  "bracketSpacing": true,
+  "endOfLine": "lf",
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "./src/styles/global.css",
+    "functions": ["cn", "cva"]
+  },
+  "astro": {},
+  "ignorePatterns": [
+    ".astro/",
+    "dist/",
+    "coverage/",
+    ".github/",
+    ".husky/",
+    ".vscode/",
+    ".worktrees/",
+    "src/styles/tokens/",
+    "public/site.webmanifest"
+  ],
+  "sortImports": {
+    "groups": ["builtin", "external", "internal", "sibling", "parent", "index", "unknown"],
+    "internalPattern": ["@/"],
+    "newlinesBetween": true
+  }
+}
