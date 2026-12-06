@@ -1,6 +1,9 @@
 ---
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
+import Card from '@/components/shared/Card.astro';
+import Chip from '@/components/shared/Chip.astro';
+import { buttonVariants } from '@/components/ui';
 import { ui, type Locale } from '@/i18n/cover-letter';
 import Layout from '@/layouts/Base.astro';
 
@@ -20,40 +23,34 @@ const switchHref = getRelativeLocaleUrl(otherLocale, 'cover-letter');
 const intro = t.intro.replace('{years}', String(years));
 ---
 
-<Layout title={t.pageTitle}>
-  <div class="mx-auto max-w-3xl py-10">
-    <div class="mb-6 flex items-center justify-between">
-      <a
-        href="/cv"
-        class="text-sm text-indigo-400 transition-colors hover:text-indigo-300 hover:underline"
-      >
+<Layout title={t.pageTitle} lang={locale}>
+  <div class="mx-auto max-w-3xl py-10 print:py-0">
+    <div class="mb-6 flex items-center justify-between print:hidden">
+      <a href="/cv" class="text-link text-label">
         {t.backToCV}
       </a>
-      <a
-        href={switchHref}
-        class="rounded-full border border-indigo-400/40 px-3 py-1 text-sm text-indigo-400 transition-colors hover:border-indigo-400 hover:bg-indigo-400/10"
-      >
+      <a href={switchHref} class={buttonVariants({ variant: 'secondary', size: 'sm' })}>
         {t.switchLang}
       </a>
     </div>
 
-    <div class="rounded-xl border border-white/10 bg-white/5 p-8 md:p-12">
+    <Card class="gap-y-0 md:p-12 print:border-0 print:p-0">
       <!-- Header -->
-      <header class="mb-8 border-b border-white/10 pb-8">
-        <h1 class="text-2xl font-bold">Miguel Enrique Mendoza Rivero</h1>
-        <p class="mt-1 text-indigo-400">
+      <header class="mb-8 border-b pb-8">
+        <h1 class="text-h2">Miguel Enrique Mendoza Rivero</h1>
+        <p class="eyebrow mt-2">
           Software Engineering Manager | Frontend Architecture & Design Systems
         </p>
-        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-neutral-400">
+        <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-label font-normal text-muted-foreground">
           <span>{t.location}</span>
-          <a href={`mailto:${EMAIL}`} class="hover:text-indigo-400 hover:underline">
+          <a href={`mailto:${EMAIL}`} class="hover:text-accent-text hover:underline">
             {EMAIL}
           </a>
           <a
             href={LINKEDIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            class="hover:text-indigo-400 hover:underline"
+            class="hover:text-accent-text hover:underline"
           >
             linkedin.com/in/zandome
           </a>
@@ -64,23 +61,18 @@ const intro = t.intro.replace('{years}', String(years));
       <p class="mb-6 font-medium">{t.salutation}</p>
 
       <!-- Body -->
-      <div class="flex flex-col gap-y-5 leading-relaxed text-neutral-300">
+      <div class="flex flex-col gap-y-5 leading-relaxed">
         <p>{intro}</p>
         <p>{t.experience}</p>
         <p>{t.differentiator}</p>
         <p>{t.learning}</p>
         <p>
           {t.contactBefore}
-          <a href={`mailto:${EMAIL}`} class="text-indigo-400 hover:underline">
+          <a href={`mailto:${EMAIL}`} class="text-link">
             {EMAIL}
           </a>
           {t.contactOr}
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-indigo-400 hover:underline"
-          >
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="text-link">
             LinkedIn
           </a>
           .
@@ -89,13 +81,13 @@ const intro = t.intro.replace('{years}', String(years));
       </div>
 
       <!-- Signature -->
-      <div class="mt-10 border-t border-white/10 pt-8">
-        <p class="mb-1 text-sm text-neutral-400">{t.signOff}</p>
+      <div class="mt-10 flex flex-col items-start gap-y-1 border-t pt-8">
+        <p class="text-label font-normal text-muted-foreground">{t.signOff}</p>
         <p class="font-semibold">Miguel Enrique Mendoza Rivero</p>
-        <p class="text-sm text-indigo-400">
-          Software Engineering Manager | Frontend Architecture & Design Systems
-        </p>
+        <Chip variant="brand" class="h-auto py-1 print:hidden">
+          Software Engineering Manager
+        </Chip>
       </div>
-    </div>
+    </Card>
   </div>
 </Layout>

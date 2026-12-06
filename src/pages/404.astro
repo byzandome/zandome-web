@@ -1,22 +1,17 @@
 ---
+import { buttonVariants } from '@/components/ui';
 import Layout from '@/layouts/Base.astro';
 ---
 
 <Layout title="Miguel Mendoza | Zandome">
-  <div class="flex h-dvh w-full flex-col items-center justify-center">
-    <div class="mb-10 flex flex-col items-center justify-center gap-y-2">
-      <span class="text-[20px]">Ooops!</span>
-      <h2 class="text-xl">
-        This is not the page
-        <br />
-        you're <i class="font-bold text-slate-400">looking for 👀</i>
-      </h2>
-    </div>
-
-    <a
-      href="/"
-      class="flex gap-x-2 rounded-md border-2 border-slate-400 px-4 py-2 font-semibold text-slate-400 transition-colors hover:border-white hover:text-white"
-    >
+  <div class="flex min-h-[60dvh] flex-col items-center justify-center gap-y-6 py-16 text-center">
+    <p class="eyebrow">404 · Ooops!</p>
+    <h1 class="text-h2">
+      This is not the page
+      <br />
+      you're <span class="text-brand">looking for 👀</span>
+    </h1>
+    <a href="/" class={buttonVariants()}>
       Go to home
     </a>
   </div>

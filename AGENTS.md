@@ -10,7 +10,7 @@ Guidance for AI agents working in this repository.
 - **Language:** TypeScript (strict, `verbatimModuleSyntax`). Path alias `@/*` → `src/*`; `@/package` → `package.json`
 - **Package manager:** Bun (pinned in `packageManager` and CI, currently 1.4.3). Never use npm/pnpm/yarn. Lockfile is `bun.lock`
 - **Runtime:** Node 24.x (`.nvmrc`, `engines`)
-- **UI:** shadcn-style components in `src/components/ui` (`components.json`), class-variance-authority, lucide-react, Space Grotesk and JetBrains Mono fonts
+- **UI:** shadcn-style components in `src/components/ui` (`components.json`), class-variance-authority, lucide-react, Poppins and JetBrains Mono fonts. Design tokens in `src/styles/tokens/` are copied from the Design repo (`system/dist/`): do not edit them by hand
 - **Integrations:** sitemap, partytown (Google Analytics via `dataLayer.push`/`gtag` forwarding), astro-icon, `@playform/compress`, `astro-pdf`, vanilla-cookieconsent
 
 ## Structure

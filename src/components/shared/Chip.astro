@@ -1,0 +1,23 @@
+---
+type Props = {
+  variant?: 'neutral' | 'brand';
+  class?: string;
+};
+
+const { variant = 'neutral', class: className } = Astro.props;
+
+const VARIANTS = {
+  neutral: 'bg-surface-sunken text-foreground',
+  brand: 'bg-ocean-100 text-ocean-700 dark:bg-ocean-900 dark:text-accent-text',
+};
+---
+
+<span
+  class:list={[
+    'inline-flex h-6 items-center rounded-full px-3 font-mono text-caption font-medium',
+    VARIANTS[variant],
+    className,
+  ]}
+>
+  <slot />
+</span>

@@ -4,6 +4,7 @@ import { ClientRouter } from 'astro:transitions';
 import { version } from '@/package';
 
 import Analytics from './Analytics.astro';
+import ThemeScript from './ThemeScript.astro';
 
 type Props = {
   title: string;
@@ -13,7 +14,7 @@ const COPYRIGHT_YEAR = new Date().getFullYear();
 const AUTHOR = 'Miguel Mendoza';
 const DESCRIPTION =
   "I'm Miguel Mendoza, Full Stack Developer, here in my Portfolio I will show you my projects, strengths, skills and how to get in touch with me.";
-const THEME_COLOR = '#00202a';
+const THEME_COLOR = '#0B1F26';
 
 const { title } = Astro.props;
 ---
@@ -31,8 +32,10 @@ const { title } = Astro.props;
 <meta name="version" content={version} />
 
 <!-- Icons and Links -->
-<link rel="icon" type="image/x-icon" media="(prefers-color-scheme: light)" href="/favicon.ico" />
-<link rel="icon" type="image/x-icon" media="(prefers-color-scheme: dark)" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="canonical" href="http://zandome.com" />
 
@@ -54,8 +57,8 @@ const { title } = Astro.props;
 <!-- Theme -->
 <meta name="theme-name" content="zandome" />
 <meta name="msapplication-TileColor" content={THEME_COLOR} />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content={THEME_COLOR} />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content={THEME_COLOR} />
+<meta name="theme-color" content={THEME_COLOR} />
 
+<ThemeScript />
 <Analytics />
 <ClientRouter />
