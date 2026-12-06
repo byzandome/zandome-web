@@ -2,9 +2,9 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import playformCompress from '@playform/compress';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'astro/config';
 import icon from 'astro-icon';
 import pdf from 'astro-pdf';
+import { defineConfig } from 'astro/config';
 const environment = import.meta.env.NODE_ENV;
 const isProduction = environment === 'production';
 

@@ -1,90 +1,29 @@
-import js from '@eslint/js';
-import { globalIgnores } from 'eslint/config';
-import prettier from 'eslint-config-prettier';
 import astro from 'eslint-plugin-astro';
-import importPlugin from 'eslint-plugin-import';
-import unusedImports from 'eslint-plugin-unused-imports';
-import globals from 'globals';
+import { defineConfig, globalIgnores } from 'eslint/config';
 import ts from 'typescript-eslint';
 
-const ignores = globalIgnores([
-  '**/public',
-  '**/dist',
-  '**/dist/*',
-  '**/tests/*',
-  'coverage',
-  '.astro/*',
-  '.worktrees/**',
-  '.vercel/*',
-  'node_modules/*',
-]);
-
-const files = ['**/*.{mjs,cjs,js,ts,astro,jsx,tsx}'];
-
-export default ts.config(
-  // Global
-  ignores,
+// ESLint only covers `.astro` templates: Oxlint (.oxlintrc.json) lints everything else,
+// including `.astro` frontmatter and scripts, but cannot read the markup yet
+// (so unused imports and variables in `.astro` are checked here too).
+export default defineConfig(
+  globalIgnores(['.worktrees/**']),
+  astro.configs['recommended'],
+  astro.configs['jsx-a11y-recommended'],
   {
-    languageOptions: {
-      globals: {
-        ...globals.node,
-        ...globals.browser,
-      },
-    },
-  },
-  // Sorting/Unused Imports
-  {
-    files,
-    plugins: {
-      import: importPlugin,
-      'unused-imports': unusedImports,
-    },
+    files: ['**/*.astro'],
+    plugins: { '@typescript-eslint': ts.plugin },
     rules: {
-      'no-unused-vars': 'off', // Disable the base rule, redundant with unused-imports plugin
-      '@typescript-eslint/no-unused-vars': 'off', // Disable the base rule, redundant with unused-imports plugin
-      'unused-imports/no-unused-imports': 'error',
-      'unused-imports/no-unused-vars': [
-        'warn',
-        {
-          vars: 'all',
-          varsIgnorePattern: '^_',
-          args: 'after-used',
-          argsIgnorePattern: '^_',
-        },
-      ],
-      'import/order': [
-        'warn',
-        {
-          alphabetize: { caseInsensitive: true, order: 'asc' },
-          groups: ['builtin', 'external', 'sibling', 'parent'],
-          'newlines-between': 'always',
-          pathGroupsExcludedImportTypes: ['builtin'],
-          pathGroups: [
-            {
-              group: 'external',
-              pattern: '@/**',
-              position: 'after',
-            },
-          ],
-        },
+      // Oxlint skips unused bindings in `.astro` files because it cannot see their template usage
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { vars: 'all', varsIgnorePattern: '^_', args: 'after-used', argsIgnorePattern: '^_' },
       ],
     },
-  },
-  // Javascript
-  js.configs.recommended,
-  // Typescript
-  // ...ts.configs.recommended,
-  {
     languageOptions: {
-      parser: ts.parser,
       parserOptions: {
+        parser: ts.parser,
         tsconfigRootDir: import.meta.dirname,
       },
     },
   },
-  // Prettier
-  prettier,
-  // Astro
-  astro.configs['recommended'],
-  astro.configs['jsx-a11y-recommended'],
 );
