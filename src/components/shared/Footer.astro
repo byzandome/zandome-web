@@ -2,21 +2,12 @@
 import Package from '@/package';
 
 import AnagramStrip from './AnagramStrip.astro';
-
-import { CookieConsent } from '../cookie-consent';
 ---
 
 <footer class="mt-16 print:hidden">
   <div class="mx-auto flex max-w-4xl flex-col items-center gap-y-2 border-t px-5 py-8 text-center text-label font-normal text-muted-foreground">
     <AnagramStrip class="mb-2" />
-    <div class="flex flex-col items-center justify-center md:flex-row">
-      <p class="md:after:separator">
-        © {new Date().getFullYear()} Miguel Mendoza. All rights reserved.
-      </p>
-      <div transition:persist="cookie-consent" id="cc-container">
-        <CookieConsent />
-      </div>
-    </div>
+    <p>© {new Date().getFullYear()} Miguel Mendoza. All rights reserved.</p>
     <p>
       Made with ❤️ by{' '}
       <a href="/" class="font-semibold text-foreground hover:underline">

@@ -29,7 +29,7 @@ jobs:
       - name: Build Docker image (builder stage)
         run: |
           docker build --target builder \
-            --build-arg ANALYTICS_GOOGLE_ID=${{ secrets.ANALYTICS_GOOGLE_ID }} \
+            --build-arg CLOUDFLARE_ANALYTICS_TOKEN=${{ secrets.CLOUDFLARE_ANALYTICS_TOKEN }} \
             -t zandome-web-builder .
 
       - name: Extract dist from Docker image
