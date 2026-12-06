@@ -1,5 +1,11 @@
 # zandome-web
 
+## 1.6.1
+
+### Patch Changes
+
+- [#27](https://github.com/byzandome/zandome-web/pull/27) [`ae434b7`](https://github.com/byzandome/zandome-web/commit/ae434b73ceb197d6c6e5b02fd406a034bd4fd55e) Thanks [@byzandome](https://github.com/byzandome)! - Replace Prettier with Oxfmt and move linting to Oxlint, keeping ESLint only for `.astro` templates.
+
 ## 1.6.0
 
 ### Minor Changes
