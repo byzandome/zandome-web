@@ -1,5 +1,13 @@
 # zandome-web
 
+## 1.6.0
+
+### Minor Changes
+
+- [#28](https://github.com/byzandome/zandome-web/pull/28) [`f8786a1`](https://github.com/byzandome/zandome-web/commit/f8786a10fe33fe222e1c84a5f865015eca01d0f4) Thanks [@byzandome](https://github.com/byzandome)! - Redesign the site with the Zandome design system (brand colours, Poppins, light and dark themes, new navigation, favicons and per-page social images), render the CV PDF in upright Poppins, refine the logo and profile photo animations, and fix the social image, canonical URLs, Spanish page language and buttons nested in links.
+
+  Replace Google Analytics with Cloudflare Web Analytics, which uses no cookies, and remove the cookie consent banner.
+
 ## 1.5.2
 
 ### Patch Changes
