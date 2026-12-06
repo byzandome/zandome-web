@@ -29,11 +29,13 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
         formats={['webp', 'jpeg']}
         format="webp"
         src={PictureProfile}
+        widths={[320, 640]}
+        sizes="320px"
         alt="Miguel Mendoza"
         loading="eager"
         fetchpriority="high"
         transition:name="profile"
-        class="aspect-square w-30 rounded-full border object-cover print:w-20 print:border-0"
+        class="profile-photo aspect-square w-30 rounded-full border object-cover print:w-20 print:border-0"
       />
       <div class="flex flex-col items-center justify-center">
         <h1 class="text-center text-h2 print:text-cv-title">Miguel Enrique Mendoza Rivero</h1>

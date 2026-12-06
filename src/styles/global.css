@@ -123,3 +123,124 @@
     @apply outline-2 outline-offset-2 outline-ring;
   }
 }
+
+/* ============================================================================
+   ANIMATIONS
+   `data-intro-done` is set once the intro has played or on the first navigation
+   ========================================================================= */
+
+/* Logo: full draw on first load, facets light up in a loop while hovered */
+.logo-path {
+  stroke: #cbcbcb;
+  stroke-opacity: 0;
+  stroke-width: 4px;
+  stroke-dasharray: 1000;
+}
+
+html:not([data-intro-done]) .logo-path {
+  animation:
+    logo-draw-stroke 2.5s linear 700ms both,
+    logo-fill 2s ease-out 2s both;
+}
+
+.logo-facet {
+  fill: var(--zd-highlight);
+  opacity: 0;
+}
+
+/* The shorthand would reset the per-facet delay set inline, hence the longhands */
+html[data-intro-done] a:is(:hover, :focus-visible) .logo-facet {
+  animation-name: logo-facet;
+  animation-duration: 2s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+@keyframes logo-draw-stroke {
+  0% {
+    stroke-dashoffset: 1300;
+    stroke-opacity: 0;
+  }
+
+  25% {
+    stroke-opacity: 1;
+  }
+
+  90% {
+    stroke-width: 6px;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+    stroke-width: 4px;
+    stroke-opacity: 1;
+  }
+}
+
+@keyframes logo-fill {
+  from {
+    fill-opacity: 0;
+  }
+
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+    stroke-width: 1px;
+  }
+}
+
+@keyframes logo-facet {
+  20% {
+    opacity: 0.9;
+  }
+
+  45%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Profile photo: settles in on first load, morphs between Home and CV */
+html:not([data-intro-done]) .profile-photo {
+  animation: photo-in 700ms var(--ease-standard) both;
+}
+
+::view-transition-group(profile) {
+  animation-duration: 500ms;
+  animation-timing-function: var(--ease-standard);
+}
+
+/* Both pages have the photo: move and resize one image, without a crossfade */
+::view-transition-old(profile) {
+  display: none;
+}
+
+::view-transition-new(profile) {
+  height: 100%;
+  animation: none;
+}
+
+/* Only one side has it: fade and scale (these override the two rules above) */
+::view-transition-old(profile):only-child {
+  display: block;
+  animation: photo-in var(--duration-base) var(--ease-standard) reverse both;
+}
+
+::view-transition-new(profile):only-child {
+  animation: photo-in 500ms var(--ease-standard) both;
+}
+
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-path,
+  .logo-facet,
+  .profile-photo {
+    animation: none !important;
+  }
+}
