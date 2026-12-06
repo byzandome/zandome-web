@@ -14,6 +14,7 @@ const ignores = globalIgnores([
   '**/tests/*',
   'coverage',
   '.astro/*',
+  '.worktrees/**',
   '.vercel/*',
   'node_modules/*',
 ]);
