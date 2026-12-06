@@ -1,0 +1,53 @@
+---
+// Sets data-theme before first paint and keeps it across view transitions.
+// Also flags data-intro-done so the photo entrance does not replay on navigation.
+---
+
+<script is:inline>
+  (() => {
+    if (window.__zdTheme) return;
+    window.__zdTheme = true;
+
+    const KEY = 'theme';
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const stored = () => {
+      try {
+        return localStorage.getItem(KEY);
+      } catch {
+        return null;
+      }
+    };
+    const resolve = () => stored() ?? (media.matches ? 'dark' : 'light');
+
+    const sync = () => {
+      const isDark = document.documentElement.dataset.theme === 'dark';
+      document
+        .querySelectorAll('[data-theme-toggle]')
+        .forEach((button) => button.setAttribute('aria-pressed', String(isDark)));
+    };
+    const apply = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      sync();
+    };
+
+    apply(resolve());
+
+    media.addEventListener('change', () => apply(resolve()));
+    document.addEventListener('astro:before-swap', (event) => {
+      event.newDocument.documentElement.dataset.theme = document.documentElement.dataset.theme;
+      event.newDocument.documentElement.dataset.introDone = '';
+    });
+    document.addEventListener('astro:page-load', sync);
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('[data-theme-toggle]')) return;
+      const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      try {
+        localStorage.setItem(KEY, next);
+      } catch {
+        // Storage blocked: the choice lasts for this page only
+      }
+      apply(next);
+    });
+  })();
+</script>

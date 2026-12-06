@@ -14,7 +14,7 @@ const { name, platform, file, urlId } = Astro.props;
 const officialUrl = urlId ? getCertificateUrl(platform, urlId) : undefined;
 ---
 
-<li class="group flex items-center justify-between gap-x-2 rounded px-2 py-1 text-sm transition-colors hover:bg-gray-800">
+<li class="group flex items-center justify-between gap-x-2 rounded-sm px-2 py-1 text-label font-normal transition-colors duration-(--duration-fast) hover:bg-surface-sunken">
   <a
     href={`/certificates/${file}`}
     target="_blank"
@@ -28,12 +28,12 @@ const officialUrl = urlId ? getCertificateUrl(platform, urlId) : undefined;
       href={officialUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="flex shrink-0 items-center gap-x-1 text-xs text-gray-500 transition-colors hover:text-indigo-400"
+      class="flex shrink-0 items-center gap-x-1 font-mono text-caption text-muted-foreground transition-colors hover:text-accent-text"
     >
       {platform}
       <ExternalLink class="h-3 w-3" />
     </a>
   ) : (
-    <span class="shrink-0 text-xs text-gray-500">{platform}</span>
+    <span class="shrink-0 font-mono text-caption text-muted-foreground">{platform}</span>
   )}
 </li>

@@ -1,25 +1,28 @@
 ---
 import '@/styles/global.css';
-// Supports weights 300-700
-import '@fontsource-variable/space-grotesk';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
 // Supports weights 100-800
 import '@fontsource-variable/jetbrains-mono';
 import { Header, Head, Footer } from '@/components/shared';
 
 type Props = {
   title: string;
+  lang?: 'en' | 'es';
 };
 
-const { title } = Astro.props;
+const { title, lang = 'en' } = Astro.props;
 ---
 
-<html lang="en" class="dark">
+<html lang={lang}>
   <head>
     <Head title={title} />
   </head>
-  <body class="">
+  <body>
     <Header />
-    <main class="container mx-auto min-h-full max-w-4xl px-5 pt-10">
+    <main id="main" class="mx-auto max-w-4xl px-5">
       <slot />
     </main>
     <Footer />

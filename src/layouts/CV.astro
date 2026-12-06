@@ -1,37 +1,39 @@
 ---
 import '@/styles/global.css';
-// Supports weights 400-700
-import '@fontsource-variable/stix-two-text/wght-italic.css';
-// Supports weights 300-700
-import '@fontsource-variable/space-grotesk';
+import '@fontsource/poppins/400.css';
+import '@fontsource/poppins/500.css';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
 // Supports weights 100-800
 import '@fontsource-variable/jetbrains-mono';
 
 import { Header, Head, Footer } from '@/components/shared';
-import { Button } from '@/components/ui';
+import { buttonVariants } from '@/components/ui';
 ---
 
-<html lang="en" class="dark print:font-cv">
+<html lang="en">
   <head>
     <Head title="Professional Career | Miguel Mendoza" />
   </head>
-  <body class="relative h-full w-full bg-background print:bg-white print:text-black">
-    <div class="print:hidden">
-      <Header />
-    </div>
-    <main class="mx-auto max-w-4xl not-print:px-5 not-print:pt-25 not-print:lg:px-0">
+  <body>
+    <Header />
+    <main id="main" class="mx-auto max-w-4xl not-print:px-5 not-print:pt-10">
       <slot />
     </main>
     <div class="fixed right-5 bottom-5 flex flex-col items-end gap-y-2 print:hidden">
-      <a href="/cover-letter">
-        <Button variant="outline"> Cover Letter </Button>
+      <a href="/cover-letter" class={buttonVariants({ variant: 'secondary' })}>
+        Cover Letter
       </a>
-      <a href="/cv.pdf" target="_blank" rel="noopener noreferrer" id="btn:download:cv">
-        <Button> Download CV </Button>
+      <a
+        href="/cv.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        id="btn:download:cv"
+        class={buttonVariants()}
+      >
+        Download CV
       </a>
     </div>
-    <div class="print:hidden">
-      <Footer />
-    </div>
+    <Footer />
   </body>
 </html>

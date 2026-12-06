@@ -1,5 +1,6 @@
 ---
 import Skill from '@/components/curriculum/Skill.astro';
+import Card from '@/components/shared/Card.astro';
 
 type Props = {
   title: string;
@@ -14,15 +15,15 @@ type Props = {
 const { title, company, role, period, summary, highlights, technologies } = Astro.props;
 ---
 
-<article class="flex flex-col gap-y-3 rounded-lg border border-white/10 p-5">
+<Card as="article">
   <header class="flex flex-col gap-y-1">
-    <h2 class="text-xl font-bold">{title}</h2>
-    <p class="text-sm text-indigo-400">
+    <p class="eyebrow">
       {company} · {role} · {period}
     </p>
+    <h2 class="text-h3">{title}</h2>
   </header>
-  <p class="text-base text-neutral-300">{summary}</p>
-  <ul class="list-disc pl-5 text-base text-neutral-400">
+  <p>{summary}</p>
+  <ul class="list-disc pl-5 text-muted-foreground marker:text-brand">
     {highlights.map((highlight) => (
       <li>{highlight}</li>
     ))}
@@ -32,4 +33,4 @@ const { title, company, role, period, summary, highlights, technologies } = Astr
       <Skill technology={technology} />
     ))}
   </div>
-</article>
+</Card>

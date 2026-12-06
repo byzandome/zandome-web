@@ -1,25 +1,19 @@
 ---
 import Package from '@/package';
 
-import { CookieConsent } from '../cookie-consent';
+import AnagramStrip from './AnagramStrip.astro';
 ---
 
-<footer>
-  <div class="container mx-auto px-4 py-8 text-center">
-    <div class="flex flex-col items-center justify-center md:flex-row">
-      <p class="text-gray-600 md:after:separator dark:text-gray-400">
-        © {new Date().getFullYear()} Miguel Mendoza. All rights reserved.
-      </p>
-      <div transition:persist="cookie-consent" id="cc-container">
-        <CookieConsent />
-      </div>
-    </div>
-    <p class="mt-2 text-gray-500">
+<footer class="mt-16 print:hidden">
+  <div class="mx-auto flex max-w-4xl flex-col items-center gap-y-2 border-t px-5 py-8 text-center text-label font-normal text-muted-foreground">
+    <AnagramStrip class="mb-2" />
+    <p>© {new Date().getFullYear()} Miguel Mendoza. All rights reserved.</p>
+    <p>
       Made with ❤️ by{' '}
-      <a href="/" class="font-bold hover:underline">
+      <a href="/" class="font-semibold text-foreground hover:underline">
         Miguel Mendoza
       </a>
     </p>
-    <p class="text-gray-600 dark:text-gray-400">v{Package.version}</p>
+    <p class="font-mono text-caption">v{Package.version}</p>
   </div>
 </footer>

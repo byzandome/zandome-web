@@ -46,3 +46,6 @@ coverage/
 # Generated files
 .prettierignore
 .prettierrc
+# Vendored from the design system (generated)
+src/styles/tokens/
+public/site.webmanifest

@@ -27,10 +27,10 @@ bun run start
 
 ### Environment Variables
 
-| Variable              | Description                     |
-| :-------------------- | :------------------------------ |
-| `ANALYTICS_GOOGLE_ID` | Google Analytics measurement ID |
-| `PHONE_NUMBER`        | Contact phone number            |
+| Variable                     | Description                    |
+| :--------------------------- | :----------------------------- |
+| `CLOUDFLARE_ANALYTICS_TOKEN` | Cloudflare Web Analytics token |
+| `PHONE_NUMBER`               | Contact phone number           |
 
 The release workflow uses the default `GITHUB_TOKEN`; no GitHub App or extra secrets are needed. The repository setting **Allow GitHub Actions to create and approve pull requests** (Settings → Actions → General) must be enabled.
 
@@ -80,7 +80,7 @@ This project uses **Changesets** for structured releases. The release PR is open
 
 ### Required GitHub Secrets
 
-| Secret                | Description                     |
-| :-------------------- | :------------------------------ |
-| `ANALYTICS_GOOGLE_ID` | Google Analytics measurement ID |
-| `PHONE_NUMBER`        | Contact phone number            |
+| Secret                       | Description                    |
+| :--------------------------- | :----------------------------- |
+| `CLOUDFLARE_ANALYTICS_TOKEN` | Cloudflare Web Analytics token |
+| `PHONE_NUMBER`               | Contact phone number           |

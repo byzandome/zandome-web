@@ -6,8 +6,9 @@ import { Picture } from 'astro:assets';
 import Certificates from '@/assets/data/certificates.json';
 import Freelance from '@/assets/data/freelance.json';
 import Jobs from '@/assets/data/jobs.json';
-import PictureProfile from '@/assets/images/profile-picture.png';
+import PictureProfile from '@/assets/images/profile-picture.jpg';
 import { ExperienceCard } from '@/components/curriculum';
+import { buttonVariants } from '@/components/ui';
 import Layout from '@/layouts/CV.astro';
 
 const LINKEDIN_USERNAME = 'zandome';
@@ -28,21 +29,21 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
         formats={['webp', 'jpeg']}
         format="webp"
         src={PictureProfile}
-        alt="Profile"
+        widths={[320, 640]}
+        sizes="320px"
+        alt="Miguel Mendoza"
         loading="eager"
         fetchpriority="high"
         transition:name="profile"
-        class="aspect-square w-30 rounded-full object-cover not-print:border-2 not-print:border-white print:w-20"
+        class="profile-photo aspect-square w-30 rounded-full border object-cover print:w-20 print:border-0"
       />
       <div class="flex flex-col items-center justify-center">
-        <h1 class="text-center text-2xl font-bold print:text-cv-title">
-          Miguel Enrique Mendoza Rivero
-        </h1>
-        <h2 class="text-center text-xl print:text-cv-subtitle">
+        <h1 class="text-center text-h2 print:text-cv-title">Miguel Enrique Mendoza Rivero</h1>
+        <p class="text-center text-body-lg text-accent-text print:text-cv-subtitle">
           Software Engineering Manager | Frontend Architecture & Design Systems
-        </h2>
+        </p>
       </div>
-      <div aria-label="Contact" class="cv__contact">
+      <div class="cv__contact">
         <a href={EMAIL_URL} class="cv__contact__item hover:underline">
           <Icon name="mdi:email" class="text-base print:text-cv-body" />
           <span>{EMAIL}</span>
@@ -63,8 +64,8 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
         </div>
       </div>
     </section>
-    <section class="cv__section border-t border-t-gray-400 pt-2" aria-label="Summary">
-      <p class="print:text-cv-body print:italic">
+    <section class="cv__section border-t pt-4 print:pt-2" aria-label="Summary">
+      <p class="print:text-cv-body">
         Self-taught Software Engineering Manager with {yearsOfExperience}+ years of experience
         building and architecting web and mobile products. I grew from a developer who learned every
         stack the work demanded into a leader who owns architecture decisions that other teams build
@@ -74,8 +75,8 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
       </p>
     </section>
     <section class="cv__section" aria-label="Experience">
-      <header class="flex items-center gap-x-4 border-b border-b-gray-400">
-        <h3 class="cv__section__title">Experience</h3>
+      <header class="cv__section__header">
+        <h2 class="cv__section__title">Experience</h2>
       </header>
       <div class="flex flex-col gap-y-4 print:gap-y-1">
         {Jobs.map((job) => (
@@ -84,8 +85,8 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
       </div>
     </section>
     <section class="cv__section" aria-label="Freelance Projects">
-      <header class="flex items-center gap-x-4 border-b border-b-gray-400">
-        <h3 class="cv__section__title">Freelance Projects</h3>
+      <header class="cv__section__header">
+        <h2 class="cv__section__title">Freelance Projects</h2>
       </header>
       <div class="flex flex-col gap-y-4 print:gap-y-1">
         {Freelance.map((job) => (
@@ -94,8 +95,8 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
       </div>
     </section>
     <section class="cv__section" aria-label="Education">
-      <header class="flex items-center gap-x-4 border-b border-b-gray-400">
-        <h3 class="cv__section__title">Education</h3>
+      <header class="cv__section__header">
+        <h2 class="cv__section__title">Education</h2>
       </header>
       <ExperienceCard
         site="U.E. Colegio del Santisimo"
@@ -106,21 +107,18 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
       />
     </section>
     <section class="cv__section print:hidden" aria-label="Certifications">
-      <header class="flex items-center justify-between gap-x-4 border-b border-b-gray-400">
-        <h3 class="cv__section__title">Certifications</h3>
-        <a
-          href="/certificates"
-          class="flex items-center gap-x-1 rounded-full border border-indigo-400/40 px-3 py-0.5 text-xs text-indigo-400 transition-colors hover:border-indigo-400 hover:bg-indigo-400/10"
-        >
-          View all <ArrowRight class="h-3 w-3" />
+      <header class="cv__section__header">
+        <h2 class="cv__section__title">Certifications</h2>
+        <a href="/certificates" class={buttonVariants({ variant: 'ghost', size: 'sm' })}>
+          View all <ArrowRight />
         </a>
       </header>
       <div class="flex flex-col gap-y-2">
         {Certificates.filter((group) => group.items.some((cert) => cert.visibleInCV)).map(
           (group) => (
             <div>
-              <h4 class="text-sm font-semibold text-gray-400">{group.category}</h4>
-              <ul class="list-disc pl-8 text-base">
+              <h3 class="eyebrow">{group.category}</h3>
+              <ul class="list-disc pl-8 marker:text-brand">
                 {group.items
                   .filter((cert) => cert.visibleInCV)
                   .map((cert) => (
@@ -133,7 +131,10 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
                       >
                         {cert.name}
                       </a>
-                      <span class="text-sm text-gray-400"> · {cert.platform}</span>
+                      <span class="text-label font-normal text-muted-foreground">
+                        {' '}
+                        · {cert.platform}
+                      </span>
                     </li>
                   ))}
               </ul>
@@ -143,10 +144,10 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
       </div>
     </section>
     <section class="cv__section" aria-label="Languages">
-      <header class="flex items-center gap-x-4 border-b border-b-gray-400">
-        <h3 class="cv__section__title">Languages</h3>
+      <header class="cv__section__header">
+        <h2 class="cv__section__title">Languages</h2>
       </header>
-      <ul class="list-disc pl-8 text-base print:text-cv-body">
+      <ul class="list-disc pl-8 marker:text-brand print:text-cv-body">
         <li>
           Spanish <span>(native)</span>
         </li>
@@ -156,46 +157,42 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
       </ul>
     </section>
     <section class="cv__section" aria-label="Skills">
-      <header class="flex items-center gap-x-4 border-b border-b-gray-400">
-        <h3 class="cv__section__title">Skills</h3>
+      <header class="cv__section__header">
+        <h2 class="cv__section__title">Skills</h2>
       </header>
-      <ul class="list-disc pl-8 text-base print:text-cv-body">
+      <ul class="list-disc pl-8 marker:text-brand print:text-cv-body">
         <li>
-          <span class="text-base font-bold print:text-cv-body">Technical Leadership</span>
-          <p class="text-base print:text-cv-body">
+          <span class="font-semibold print:text-cv-body">Technical Leadership</span>
+          <p class="text-muted-foreground print:text-cv-body print:text-foreground">
             Led teams of up to 14 engineers, enforced coding standards, drove architectural
             decisions, and mentored mid and junior developers across multiple projects and
             companies.
           </p>
         </li>
         <li>
-          <span class="text-base font-bold print:text-cv-body">
-            Problem Solving & Critical Thinking
-          </span>
-          <p class="text-base print:text-cv-body">
+          <span class="font-semibold print:text-cv-body">Problem Solving & Critical Thinking</span>
+          <p class="text-muted-foreground print:text-cv-body print:text-foreground">
             Track record of identifying root causes in complex systems and proposing architectural
             changes that delivered measurable improvements in performance and maintainability.
           </p>
         </li>
         <li>
-          <span class="text-base font-bold print:text-cv-body">Cross-Functional Collaboration</span>
-          <p class="text-base print:text-cv-body">
+          <span class="font-semibold print:text-cv-body">Cross-Functional Collaboration</span>
+          <p class="text-muted-foreground print:text-cv-body print:text-foreground">
             Experienced working alongside product, design, CRO, and backend teams to align technical
             execution with business and user goals.
           </p>
         </li>
         <li>
-          <span class="text-base font-bold print:text-cv-body">Product-Oriented Mindset</span>
-          <p class="text-base print:text-cv-body">
+          <span class="font-semibold print:text-cv-body">Product-Oriented Mindset</span>
+          <p class="text-muted-foreground print:text-cv-body print:text-foreground">
             Prioritizes usability, performance, and real business outcomes — not just technical
             correctness — in every architectural and implementation decision.
           </p>
         </li>
         <li>
-          <span class="text-base font-bold print:text-cv-body">
-            Fast Learning & Self-Driven Growth
-          </span>
-          <p class="text-base print:text-cv-body">
+          <span class="font-semibold print:text-cv-body">Fast Learning & Self-Driven Growth</span>
+          <p class="text-muted-foreground print:text-cv-body print:text-foreground">
             Fully self-taught engineer with no formal CS degree who has independently mastered web,
             mobile, and native development across multiple stacks. Consistently picked up unfamiliar
             technologies to meet project needs — from Swift and SwiftUI to Flutter and Electron —
@@ -203,8 +200,8 @@ const yearsOfExperience = new Date().getFullYear() - 2018;
           </p>
         </li>
         <li>
-          <span class="text-base font-bold print:text-cv-body">Adaptability to Project Needs</span>
-          <p class="text-base print:text-cv-body">
+          <span class="font-semibold print:text-cv-body">Adaptability to Project Needs</span>
+          <p class="text-muted-foreground print:text-cv-body print:text-foreground">
             Adapts technical approach to what each project actually requires, not to personal
             preferences. Has shifted roles, stacks, and domains across startups and large
             organizations — stepping into mobile, backend, and leadership contexts whenever the

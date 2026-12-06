@@ -1,0 +1,27 @@
+---
+// ME·NDO·ZA over ZA·NDO·ME: 2|3|2 modules, the ends swap colours and the middle stays
+type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+
+const SIZE = 10;
+const STEP = 14;
+const ENDS = ['fill-brand', 'fill-teal-500'];
+const MIDDLE = 'fill-input';
+
+const modules = ENDS.flatMap((left, row) =>
+  Array.from({ length: 7 }, (_, column) => ({
+    x: column * STEP,
+    y: row * STEP,
+    fill: column < 2 ? left : column > 4 ? ENDS[1 - row] : MIDDLE,
+  })),
+);
+---
+
+<svg viewBox="0 0 94 24" width="94" height="24" aria-hidden="true" class={className}>
+  {modules.map(({ x, y, fill }) => (
+    <rect x={x} y={y} width={SIZE} height={SIZE} class={fill} />
+  ))}
+</svg>
