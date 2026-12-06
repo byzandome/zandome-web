@@ -31,8 +31,8 @@ Guidance for AI agents working in this repository.
 | `bun run start`     | Dev server at `localhost:4321`               |
 | `bun run build`     | Production build to `dist/` (also makes PDF) |
 | `bun run preview`   | Preview the production build                 |
-| `bun run lint`      | ESLint (`lint:ci` fails on warnings)         |
-| `bun run format`    | Prettier check (`format:fix:all` to fix)     |
+| `bun run lint`      | Oxlint + ESLint (`lint:ci` fails on warns)   |
+| `bun run format`    | Oxfmt check (`format:fix:all` to fix)        |
 | `bun run typecheck` | `astro check`                                |
 | `bun run changeset` | Create a changeset                           |
 | `bun audit`         | Check dependency vulnerabilities             |
@@ -82,7 +82,7 @@ Use `patch` for fixes and dependency updates, `minor` for features. Never edit `
 
 - **Always use the `/commit:commit` skill to create commits whenever it is available.** Do not run `git commit` manually.
 - Conventional Commits in English, enforced by commitlint + Husky (`commit-msg` hook). Allowed types: feat, fix, docs, style, refactor, perf, test, build, ci, chore, revert, deps, release.
-- Pre-commit runs `lint-staged` (ESLint and Prettier checks on staged files).
+- Pre-commit runs `lint-staged` (Oxlint, ESLint and Oxfmt checks on staged files).
 - `main` is protected with linear history and required checks: use feature branches and PRs, no merge commits.
 - Do not add Claude/Anthropic attribution to commits.
 
@@ -103,6 +103,7 @@ Use `patch` for fixes and dependency updates, `minor` for features. Never edit `
 
 ## Style
 
-- Prettier and ESLint configs are the source of truth; do not hand-format. Run `bun run format:fix:all` and `bun run lint:fix:all`.
+- `.oxfmtrc.json`, `.oxlintrc.json` and `eslint.config.mjs` are the source of truth; do not hand-format. Run `bun run format:fix:all` and `bun run lint:fix:all`.
+- Oxfmt formats everything (including import and Tailwind class sorting). Oxlint lints all code; ESLint only checks `.astro` templates (Astro and accessibility rules, plus unused imports/variables), which Oxlint cannot read yet.
 - Prefer Astro components for static content and React only where interactivity is needed.
 - Keep new components in their feature folder and export them from its `index.ts`.

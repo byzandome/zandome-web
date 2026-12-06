@@ -41,8 +41,8 @@ The release workflow uses the default `GITHUB_TOKEN`; no GitHub App or extra sec
 | `bun run start`            | Start local dev server at `localhost:4321` |
 | `bun run build`            | Build production site to `./dist/`         |
 | `bun run preview`          | Preview production build locally           |
-| `bun run lint`             | Run ESLint                                 |
-| `bun run format`           | Check formatting with Prettier             |
+| `bun run lint`             | Run Oxlint and ESLint (`.astro` templates) |
+| `bun run format`           | Check formatting with Oxfmt                |
 | `bun run changeset`        | Create a new changeset for release         |
 | `bun run changeset status` | View pending changes and projected version |
 
