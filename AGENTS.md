@@ -25,6 +25,8 @@ Guidance for AI agents working in this repository.
 
 ## Commands
 
+[mise](https://mise.jdx.dev) pins Node, Bun and agent-browser in `mise.toml` (keep Bun in sync with `packageManager`, CI and the Dockerfile). On a fresh clone: `mise trust && mise install && mise run setup`, which installs dependencies and the Chrome builds for Puppeteer and agent-browser.
+
 | Command             | Action                                       |
 | :------------------ | :------------------------------------------- |
 | `bun install`       | Install dependencies                         |

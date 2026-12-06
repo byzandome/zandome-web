@@ -1,0 +1,12 @@
+[tools]
+node = "24" # .nvmrc, engines
+bun = "1.4.3" # packageManager, CI, Dockerfile
+agent-browser = "0.45.0" # used by the agent-browser skill
+
+[tasks.setup]
+description = "Install dependencies and browsers"
+run = [
+  "bun install --frozen-lockfile",
+  "bunx puppeteer browsers install chrome",
+  "agent-browser install",
+]
