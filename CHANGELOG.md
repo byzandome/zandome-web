@@ -1,5 +1,23 @@
 # zandome-web
 
+## 1.7.0
+
+### Minor Changes
+
+- [`e84a79f`](https://github.com/byzandome/zandome-web/commit/e84a79fae82b7c1bcfb6341f6f659fe8acc09f53) Thanks [@byzandome](https://github.com/byzandome)! - Rewrite the Career page around measured impact, AI engineering, goals and recommendations.
+
+- [`e84a79f`](https://github.com/byzandome/zandome-web/commit/e84a79fae82b7c1bcfb6341f6f659fe8acc09f53) Thanks [@byzandome](https://github.com/byzandome)! - Rename the CV page to Career (`/career`); `/cv` redirects to it.
+
+- [`187a2ec`](https://github.com/byzandome/zandome-web/commit/187a2ecb0614b46d179f018173980af645b2a6c7) Thanks [@byzandome](https://github.com/byzandome)! - Redesign the certificates page: highlighted courses first, search and category filters, and full course names.
+
+- [`e84a79f`](https://github.com/byzandome/zandome-web/commit/e84a79fae82b7c1bcfb6341f6f659fe8acc09f53) Thanks [@byzandome](https://github.com/byzandome)! - Redesign the CV page for recruiters and serve a static CV PDF, removing Puppeteer from the build.
+
+### Patch Changes
+
+- [`91b0e1f`](https://github.com/byzandome/zandome-web/commit/91b0e1fae015f6eb9fc61b5e2fa4415e91faec33) Thanks [@byzandome](https://github.com/byzandome)! - Show an empty state on the Projects page until the personal projects are ready.
+
+- [`91b0e1f`](https://github.com/byzandome/zandome-web/commit/91b0e1fae015f6eb9fc61b5e2fa4415e91faec33) Thanks [@byzandome](https://github.com/byzandome)! - Update the home, projects and cover letter copy to match the Career page.
+
 ## 1.6.1
 
 ### Patch Changes
