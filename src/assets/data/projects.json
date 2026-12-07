@@ -22,7 +22,7 @@
     ]
   },
   {
-    "title": "Smartdrive frontend migration",
+    "title": "Legacy .NET frontend migration",
     "company": "Solera",
     "role": "Software Engineering Manager",
     "period": "2024 - 2025",
@@ -37,8 +37,8 @@
   {
     "title": "BMV bond-trading frontend",
     "company": "Southern Code",
-    "role": "Senior Frontend Developer",
-    "period": "2022 - 2023",
+    "role": "Mid-Senior Frontend Developer",
+    "period": "2021 - 2022",
     "summary": "A from-scratch platform for new clients to buy government bonds on the Mexican Stock Exchange.",
     "highlights": [
       "Defined the architecture with the tech lead and built the entire frontend in 6 months.",
@@ -50,8 +50,8 @@
   {
     "title": "Arlo iOS app: MVVM with SwiftUI",
     "company": "Southern Code",
-    "role": "Senior Frontend Developer",
-    "period": "2023",
+    "role": "iOS Developer",
+    "period": "2022",
     "summary": "Joined a security app's iOS team as an emergency developer and proposed an architecture to fix slowness caused by duplicated API calls between screens.",
     "highlights": [
       "Prototyped MVVM with SwiftUI and the base services, with fewer crashes on map elements and centralized permission requests.",
@@ -75,8 +75,8 @@
   {
     "title": "Silverlight to Angular migration",
     "company": "BrickControl",
-    "role": "Senior Frontend Developer",
-    "period": "2020 - 2022",
+    "role": "Mid-Senior Frontend Developer",
+    "period": "2020 - 2021",
     "summary": "Phased migration of a construction-sector CRM, from simple modules to project planning and machinery organization.",
     "highlights": [
       "Led a frontend team of 6.",
