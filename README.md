@@ -7,7 +7,7 @@ Miguel Mendoza's personal portfolio website, built with Astro and deployed to Gi
 - **Framework:** [Astro](https://astro.build) (static output)
 - **UI:** React, Tailwind CSS v4
 - **Package Manager:** Bun
-- **Build:** Docker (multi-stage with Chromium for PDF generation)
+- **Build:** Docker (multi-stage)
 - **Deploy:** GitHub Pages
 
 ## Getting Started
@@ -30,7 +30,6 @@ bun run start
 | Variable                     | Description                    |
 | :--------------------------- | :----------------------------- |
 | `CLOUDFLARE_ANALYTICS_TOKEN` | Cloudflare Web Analytics token |
-| `PHONE_NUMBER`               | Contact phone number           |
 
 The release workflow uses the default `GITHUB_TOKEN`; no GitHub App or extra secrets are needed. The repository setting **Allow GitHub Actions to create and approve pull requests** (Settings → Actions → General) must be enabled.
 
@@ -57,11 +56,15 @@ The release workflow uses the default `GITHUB_TOKEN`; no GitHub App or extra sec
 │   ├── layouts/
 │   └── pages/
 │       ├── index.astro
-│       ├── cv.astro
+│       ├── career.astro
 │       └── 404.astro
 ├── Dockerfile
 └── package.json
 ```
+
+## Downloadable CV
+
+`public/cv.pdf` is not built here. It is generated from the private job-search repository with `python tools/publish_cv.py`, which writes it into this folder. Do not edit it by hand. The `/career` page takes its content from this repository, so keep both in step.
 
 ## CI/CD
 
@@ -72,7 +75,7 @@ The release workflow uses the default `GITHUB_TOKEN`; no GitHub App or extra sec
 | `release.yml` | Push to `main` | Open release PR; tag and GitHub Release  |
 | `deploy.yml`  | Push to `main` | Docker build + deploy to GitHub Pages    |
 
-The deploy workflow builds the site inside Docker (which handles Chromium for PDF generation), extracts the `dist/` folder, and publishes it to GitHub Pages.
+The deploy workflow builds the site inside Docker, extracts the `dist/` folder, and publishes it to GitHub Pages.
 
 ## Releases
 
@@ -83,4 +86,3 @@ This project uses **Changesets** for structured releases. The release PR is open
 | Secret                       | Description                    |
 | :--------------------------- | :----------------------------- |
 | `CLOUDFLARE_ANALYTICS_TOKEN` | Cloudflare Web Analytics token |
-| `PHONE_NUMBER`               | Contact phone number           |

@@ -5,8 +5,4 @@ agent-browser = "0.45.0" # used by the agent-browser skill
 
 [tasks.setup]
 description = "Install dependencies and browsers"
-run = [
-  "bun install --frozen-lockfile",
-  "bunx puppeteer browsers install chrome",
-  "agent-browser install",
-]
+run = ["bun install --frozen-lockfile", "agent-browser install"]

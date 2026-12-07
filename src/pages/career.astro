@@ -1,0 +1,260 @@
+---
+import { ArrowRight, Download, Mail } from '@lucide/astro';
+import { Icon } from 'astro-icon/components';
+import { Picture } from 'astro:assets';
+
+import Certificates from '@/assets/data/certificates.json';
+import Freelance from '@/assets/data/freelance.json';
+import Jobs from '@/assets/data/jobs.json';
+import PictureProfile from '@/assets/images/profile-picture.jpg';
+import { ExperienceCard, Section } from '@/components/curriculum';
+import { Card, Chip } from '@/components/shared';
+import { buttonVariants } from '@/components/ui';
+import Layout from '@/layouts/Base.astro';
+
+const EMAIL_URL = 'mailto:miguel@zandome.dev';
+const SOCIALS = [
+  { href: 'https://www.linkedin.com/in/zandome', icon: 'mdi:linkedin', label: 'LinkedIn' },
+  { href: 'https://github.com/byzandome', icon: 'mdi:github', label: 'GitHub' },
+];
+const FACTS = [
+  { value: '~40%', label: 'less development time per feature with a proper AI agent setup' },
+  { value: '~60%', label: 'better load performance on average after frontend optimisation' },
+  { value: '2x', label: 'features per sprint with the UI system I designed' },
+  { value: '14', label: 'engineers in the largest team I have led' },
+];
+const AI_PRACTICES = [
+  {
+    title: 'Agent-ready projects',
+    text: 'Rules, context and conventions so agents write code the way the team does.',
+  },
+  {
+    title: 'My own tooling',
+    text: 'An MCP server, used by several teams, that tells AI agents which UI components to use.',
+  },
+  { title: 'Quality gates', text: 'Agents review every pull request before it is merged.' },
+  { title: 'Adoption', text: 'I train the team and run the proofs of concept.' },
+];
+const TESTIMONIALS = [
+  {
+    quote:
+      'One of the most dedicated and skilled developers I have ever worked with… consistently delivered high-quality work on time.',
+    name: 'Nicolas Bagatello',
+    relation: 'My tech lead at Southern Code',
+  },
+  {
+    quote:
+      'An exceptional leader, with strong strategic vision and a great ability to generate new ideas… manages priorities between business and development without overburdening the team.',
+    name: 'Juan Carlos Calviño García',
+    relation: 'Engineer on my team at Solera',
+  },
+];
+const SKILLS = [
+  {
+    group: 'AI engineering',
+    items: ['Claude Code', 'GitHub Copilot', 'Codex', 'AI Agents', 'MCP', 'LLM features', 'RAG'],
+  },
+  {
+    group: 'Architecture',
+    items: [
+      'Design Systems',
+      'Microfrontends',
+      'Web Components',
+      'Clean Architecture',
+      'Legacy Migrations',
+    ],
+  },
+  {
+    group: 'Web',
+    items: ['TypeScript', 'React', 'Next.js', 'Angular', 'Node.js', 'Astro', 'Tailwind CSS'],
+  },
+  {
+    group: 'Mobile',
+    items: ['React Native', 'Flutter', 'Swift', 'SwiftUI', 'Ionic', 'Electron'],
+  },
+  {
+    group: 'Leadership & delivery',
+    items: ['Team Leadership', 'Mentoring', 'Scrum / Kanban', 'CI/CD', 'Azure', 'AWS', 'Docker'],
+  },
+];
+const certificates = Certificates.map((group) => ({
+  ...group,
+  items: group.items.filter((cert) => cert.visibleInCV),
+})).filter((group) => group.items.length > 0);
+---
+
+<Layout title="Career | Miguel Mendoza, Frontend Tech Lead">
+  <div class="flex flex-col gap-y-10 py-10">
+    <section class="flex flex-col items-center gap-6 md:flex-row md:items-start">
+      <Picture
+        formats={['webp']}
+        fallbackFormat="jpg"
+        src={PictureProfile}
+        widths={[160, 320]}
+        sizes="160px"
+        alt="Miguel Mendoza"
+        loading="eager"
+        fetchpriority="high"
+        transition:name="profile"
+        class="profile-photo aspect-square w-40 shrink-0 rounded-full border object-cover"
+      />
+      <div class="flex flex-col items-center gap-y-3 text-center md:items-start md:text-left">
+        <div>
+          <h1 class="text-h2">Miguel Mendoza</h1>
+          <p class="text-body-lg text-accent-text">Frontend Tech Lead</p>
+        </div>
+        <p class="text-muted-foreground">
+          I design frontend systems that scale, put AI agents to work inside engineering teams and
+          help people grow. Self-taught, 8+ years across web and mobile, currently Software
+          Engineering Manager at Solera, and still close to the code.
+        </p>
+        <p class="text-label font-normal text-muted-foreground">
+          Madrid, Spain · Remote or hybrid · Spanish (native), English (B2)
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-3 md:justify-start">
+          <a href="/cv.pdf" download="Miguel-Mendoza-CV.pdf" class={buttonVariants()}>
+            <Download /> Download CV
+          </a>
+          <a href={EMAIL_URL} class={buttonVariants({ variant: 'secondary' })}>
+            <Mail /> Email me
+          </a>
+          <div class="flex">
+            {SOCIALS.map(({ href, icon, label }) => (
+              <a
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={label}
+                class={buttonVariants({ variant: 'ghost', size: 'icon' })}
+              >
+                <Icon name={icon} size={24} class="size-6 text-accent-text" />
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-4" aria-label="At a glance">
+      {FACTS.map(({ value, label }) => (
+        <Card as="li" class="gap-y-1! p-4!">
+          <span class="text-h2 text-accent-text">{value}</span>
+          <span class="text-label font-normal text-muted-foreground">{label}</span>
+        </Card>
+      ))}
+    </ul>
+
+    <Section title="How I build with AI">
+      <dl class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {AI_PRACTICES.map(({ title, text }) => (
+          <div>
+            <dt class="font-semibold">{title}</dt>
+            <dd class="text-muted-foreground">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section title="Core skills">
+      <dl class="grid grid-cols-1 gap-4 md:grid-cols-2">
+        {SKILLS.map(({ group, items }) => (
+          <div>
+            <dt class="mb-2 eyebrow">{group}</dt>
+            <dd class="flex flex-wrap gap-2">
+              {items.map((item) => (
+                <Chip>{item}</Chip>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section title="Experience">
+      <div class="flex flex-col gap-y-8">
+        {Jobs.map((job, index) => (
+          <ExperienceCard {...job} visible={index === 0 ? 3 : 2} />
+        ))}
+      </div>
+    </Section>
+
+    <Section title="Freelance projects">
+      <div class="flex flex-col gap-y-8">
+        {Freelance.map((job) => (
+          <ExperienceCard {...job} />
+        ))}
+      </div>
+    </Section>
+
+    <Section title="Education">
+      <div>
+        <h3 class="font-semibold">High School Diploma</h3>
+        <p class="text-label text-accent-text">
+          U.E. Colegio del Santisimo · Barquisimeto, Venezuela · 2013 - 2018
+        </p>
+      </div>
+    </Section>
+
+    <Section title="Certifications">
+      <a
+        slot="action"
+        href="/certificates"
+        class={buttonVariants({ variant: 'ghost', size: 'sm' })}
+      >
+        View all <ArrowRight />
+      </a>
+      <dl class="flex flex-col gap-y-3">
+        {certificates.map((group) => (
+          <div>
+            <dt class="eyebrow">{group.category}</dt>
+            <dd class="text-muted-foreground">
+              {group.items.map((cert, index) => (
+                <Fragment>
+                  {index > 0 && ' · '}
+                  <a
+                    href={`/certificates/${cert.file}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="hover:underline"
+                  >
+                    {cert.name}
+                  </a>
+                </Fragment>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </Section>
+
+    <Section title="Where I'm heading">
+      <p class="text-muted-foreground">
+        I want to grow as a Staff-level engineer who builds AI-powered products, and to ship
+        products of my own. I do my best work in product teams where engineers have a say, remote or
+        hybrid in Madrid.
+      </p>
+    </Section>
+
+    <Section title="What people say">
+      <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {TESTIMONIALS.map(({ quote, name, relation }) => (
+          <Card as="figure" class="justify-between">
+            <blockquote class="text-muted-foreground">“{quote}”</blockquote>
+            <figcaption class="text-label">
+              {name}
+              <span class="block font-normal text-muted-foreground">{relation}</span>
+            </figcaption>
+          </Card>
+        ))}
+      </div>
+    </Section>
+
+    <p class="text-muted-foreground">
+      Want the longer story?{' '}
+      <a href="/cover-letter" class="text-link">
+        Read my cover letter
+      </a>
+      .
+    </p>
+  </div>
+</Layout>

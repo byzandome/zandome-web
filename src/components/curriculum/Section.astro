@@ -1,0 +1,15 @@
+---
+type Props = {
+  title: string;
+};
+
+const { title } = Astro.props;
+---
+
+<section class="flex flex-col gap-y-4" aria-label={title}>
+  <header class="flex items-center justify-between gap-x-4 border-b pb-1">
+    <h2 class="text-h3 font-semibold text-brand uppercase">{title}</h2>
+    <slot name="action" />
+  </header>
+  <slot />
+</section>

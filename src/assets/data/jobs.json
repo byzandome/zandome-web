@@ -6,10 +6,13 @@
     "endDate": null,
     "goals": [
       "Lead a team of 7 engineers (Junior to Senior) across two major product lines, coordinating delivery and running proof-of-concept research on emerging technologies.",
+      "Set up projects for AI agents (rules, context, tooling), taking development time per feature down by about 40%: work estimated at 13 story points now lands at around 8.",
       "Designed and built a multi-framework UI component system for apps on PHP, .NET, Java, React and Angular: Lit Web Components, a design-token CSS library that exports only the CSS each page uses, and React and Angular wrappers. Adopted in 8 applications, with 20+ expected by early 2027.",
       "Roughly doubled the features delivered per sprint (measured in team story points) and added near-complete mobile-responsive support to applications that had none.",
-      "Led the migration of Smartdrive's customer-facing screens from .NET Framework 4 to Web Components and React: 6 months, a team of 14, zero production defects, and better load time and accessibility (Lighthouse).",
-      "Built an MCP server so LLMs and AI tooling know which library components to use when generating interfaces.",
+      "Built an MCP server, now used by several teams, so AI agents know which library components to use when generating interfaces.",
+      "Introduced agent review on every pull request before merge, and trained the team to work with AI.",
+      "Improved frontend load performance by about 60% on average (fonts, icons, first render, CSS and deferred loading), from over 10 s to 4 s in specific cases.",
+      "Led the partial migration of the customer-facing screens of a legacy .NET Framework 4 platform to Web Components and React: 6 months, a team of 14, zero production defects, and better load time and accessibility (Lighthouse).",
       "Defined frontend architecture guidelines and reusable patterns across business units."
     ],
     "location": "Madrid, Spain",
@@ -23,7 +26,9 @@
       "Lit",
       "Design Systems",
       "HTML/CSS",
-      ".NET"
+      ".NET",
+      "AI Agents",
+      "MCP"
     ]
   },
   {
@@ -32,7 +37,7 @@
     "startDate": "2024-07-01T00:00:00+00:00",
     "endDate": "2024-10-01T00:00:00+00:00",
     "goals": [
-      "Implemented A/B tests and custom dynamic Shopify components for the agency's CRO flows, across 10+ eCommerce clients (the agency offered clients up to 90% more sales).",
+      "Implemented A/B tests and custom dynamic Shopify components for the agency's CRO flows, across 10+ eCommerce clients to increase visits and sales.",
       "Migrated the agency's own website from WordPress to Astro for faster load times and quicker page updates."
     ],
     "location": "Copenhagen, Denmark",

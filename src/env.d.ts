@@ -2,7 +2,6 @@ import 'astro/astro-jsx';
 
 interface ImportMetaEnv {
   readonly CLOUDFLARE_ANALYTICS_TOKEN: string;
-  readonly PHONE_NUMBER: string;
 }
 
 interface ImportMeta {

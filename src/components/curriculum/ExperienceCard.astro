@@ -1,4 +1,5 @@
 ---
+import Highlights from './Highlights.astro';
 import Skill from './Skill.astro';
 
 type Role = {
@@ -11,115 +12,85 @@ type Role = {
 type Props = {
   site: string;
   grade?: string;
-  startDate?: null | string;
+  startDate?: string;
   endDate?: null | string;
-  onlyShowEndDate?: boolean;
   goals?: string[];
   roles?: Role[];
   location: string;
   url?: string | null;
   isRemote?: boolean;
   technologies?: string[];
-};
-
-const LOCALE: Intl.LocalesArgument = 'en-US';
-const LOCALE_DATE_CONFIG: Intl.DateTimeFormatOptions = {
-  year: 'numeric',
-  month: 'long',
+  /** Achievements shown before "Show more" */
+  visible?: number;
 };
 
 const {
+  site,
+  grade,
   startDate,
   endDate,
+  goals = [],
+  roles = [],
+  location,
   isRemote = false,
-  onlyShowEndDate = false,
-  ...experience
+  technologies = [],
+  visible = 2,
 } = Astro.props;
 
 function formatDate(date: string) {
-  return new Date(date).toLocaleDateString(LOCALE, LOCALE_DATE_CONFIG);
+  return new Date(date).toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    timeZone: 'UTC',
+  });
 }
 
-function getStartDate() {
-  if (onlyShowEndDate) {
-    return null;
-  }
-
-  if (!startDate) return null;
-
-  return formatDate(startDate);
+function formatRange(start?: string, end?: null | string) {
+  const to = end ? formatDate(end) : 'Present';
+  return start ? `${formatDate(start)} - ${to}` : to;
 }
 
-function getEndDate() {
-  const isCurrent = endDate === null;
-
-  if (isCurrent) return 'Present';
-
-  if (!endDate) return '';
-  return formatDate(endDate);
-}
-
-function getRoleRange(role: Role) {
-  const end = role.endDate ? formatDate(role.endDate) : 'Present';
-  return `${formatDate(role.startDate)} - ${end}`;
-}
-
-const startDateLocaleString = getStartDate();
-const endDateLocaleString = getEndDate();
 const placeWork = isRemote ? 'Remote' : 'On-site';
-const roles = experience.roles ?? [];
 ---
 
-<article>
-  <header class="flex flex-col justify-between gap-x-2 md:flex-row md:items-center print:break-after-avoid print:flex-row">
-    <div class="flex flex-col">
-      <h3 class="font-semibold print:text-cv-body">{experience.site}</h3>
-      {experience.grade && <p class="print:text-cv-body">{experience.grade}</p>}
+<article class="relative border-l pl-5">
+  <span
+    aria-hidden="true"
+    class="absolute top-2 -left-[5px] size-[9px] rounded-full bg-brand"
+  ></span>
+  <header class="flex flex-col justify-between gap-x-4 md:flex-row">
+    <div>
+      <h3 class="font-semibold">{grade ?? site}</h3>
+      <p class="text-label text-accent-text">
+        {grade ? `${site} · ` : ''}
+        {location} ({placeWork})
+      </p>
     </div>
-
-    <div class="flex flex-col md:items-end print:items-end">
-      <span class="text-label text-accent-text print:text-cv-body print:font-semibold">
-        {experience.location ? experience.location : ''}{' '}
-        <span class="print:hidden">({placeWork})</span>
-      </span>
-      {(startDateLocaleString || endDateLocaleString) && (
-        <span class="text-label font-normal text-nowrap text-muted-foreground print:text-cv-body">
-          {startDateLocaleString}
-          {startDateLocaleString && endDateLocaleString && '-'}
-          {endDateLocaleString}
-        </span>
-      )}
-    </div>
+    <p class="text-label font-normal text-nowrap text-muted-foreground">
+      {formatRange(startDate, endDate)}
+    </p>
   </header>
   {roles.length > 0 ? (
-    <div class="mt-1 flex flex-col gap-y-2 print:gap-y-1">
+    <div class="mt-3 flex flex-col gap-y-3">
       {roles.map((role) => (
-        <section class="print:break-inside-avoid">
-          <div class="flex flex-col justify-between gap-x-2 md:flex-row print:flex-row">
-            <h4 class="font-medium print:text-cv-body">{role.grade}</h4>
-            <span class="text-label font-normal text-nowrap text-muted-foreground print:text-cv-body">
-              {getRoleRange(role)}
-            </span>
+        <section>
+          <div class="flex flex-col justify-between gap-x-4 md:flex-row">
+            <h4 class="font-medium">{role.grade}</h4>
+            <p class="text-label font-normal text-nowrap text-muted-foreground">
+              {formatRange(role.startDate, role.endDate)}
+            </p>
           </div>
-          <ul class="list-disc px-8 text-muted-foreground marker:text-brand print:text-cv-body print:text-foreground">
-            {role.goals.map((goal) => (
-              <li>{goal}</li>
-            ))}
-          </ul>
+          <Highlights goals={role.goals} visible={1} />
         </section>
       ))}
     </div>
   ) : (
-    <div class="mt-2 text-muted-foreground print:mt-0 print:text-foreground">
-      <ul class="list-disc px-8 marker:text-brand print:text-cv-body">
-        {experience.goals && experience.goals.map((goal) => <li>{goal}</li>)}
-      </ul>
-    </div>
+    <Highlights goals={goals} visible={visible} />
   )}
-  {experience.technologies && (
-    <div class="mt-2 print:hidden">
-      {experience.technologies.sort().map((tech) => (
-        <Skill technology={tech} />
+  {technologies.length > 0 && (
+    <div class="mt-3 flex flex-wrap">
+      {technologies.map((technology) => (
+        <Skill technology={technology} />
       ))}
     </div>
   )}

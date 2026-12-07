@@ -13,14 +13,6 @@
    ========================================================================= */
 @theme {
   --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-
-  /* CV Export Font Sizes */
-  --text-cv-title: 20px;
-  --text-cv-title--line-height: 24px;
-  --text-cv-subtitle: 12px;
-  --text-cv-subtitle--line-height: 16px;
-  --text-cv-body: 10.5px;
-  --text-cv-body--line-height: 15px;
 }
 
 /* shadcn.css declares --color-accent twice; keep the subtle hover surface */
@@ -55,46 +47,12 @@
 /* ============================================================================
    UTILITIES
    ========================================================================= */
-@utility separator {
-  @apply mx-2 text-muted-foreground content-['|'];
-}
-
 @utility eyebrow {
   @apply font-mono text-eyebrow text-accent-text uppercase;
 }
 
 @utility text-link {
   @apply text-accent-text underline-offset-4 hover:underline;
-}
-
-/* ============================================================================
-   COMPONENTS
-   ========================================================================= */
-@layer components {
-  .cv__contact {
-    @apply flex flex-col items-center text-label font-normal text-muted-foreground;
-    @apply lg:flex-row lg:flex-wrap lg:justify-center print:flex-row print:justify-center;
-
-    .cv__contact__item + .cv__contact__item::before {
-      @apply lg:separator print:separator;
-    }
-
-    .cv__contact__item {
-      @apply inline-flex items-center gap-x-1 print:text-cv-body;
-    }
-  }
-
-  section.cv__section {
-    @apply flex flex-col gap-y-3 print:gap-1;
-
-    .cv__section__header {
-      @apply flex items-center justify-between gap-x-4 border-b pb-1 print:break-after-avoid print:pb-0;
-    }
-
-    .cv__section__title {
-      @apply text-h3 font-semibold text-brand uppercase print:text-cv-subtitle print:font-semibold;
-    }
-  }
 }
 
 /* ============================================================================
@@ -154,7 +112,7 @@ a:is(:hover, :focus-visible) .logo-facet {
   }
 }
 
-/* Profile photo: settles in on first load, morphs between Home and CV */
+/* Profile photo: settles in on first load, morphs between Home and Career */
 html:not([data-intro-done]) .profile-photo {
   animation: photo-in 700ms var(--ease-standard) both;
 }
