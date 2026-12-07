@@ -1,4 +1,6 @@
 ---
+import { ChevronDown } from '@lucide/astro';
+
 import Card from '@/components/shared/Card.astro';
 
 import CertificateItem from './CertificateItem.astro';
@@ -17,18 +19,36 @@ interface Props {
 }
 
 const { category, items } = Astro.props;
+
+// The courses picked for the CV are shown; the rest stay folded
+const featured = items.filter((cert) => cert.visibleInCV);
+const rest = items.filter((cert) => !cert.visibleInCV);
+const LIST = 'grid gap-x-6 sm:grid-cols-2';
 ---
 
-<Card as="section">
+<Card as="section" data-cert-group={category}>
   <h2 class="eyebrow">{category}</h2>
-  <ul class="flex flex-col gap-y-1">
-    {items.map((cert) => (
-      <CertificateItem
-        name={cert.name}
-        platform={cert.platform}
-        file={cert.file}
-        urlId={cert.url}
-      />
-    ))}
-  </ul>
+  {featured.length > 0 && (
+    <ul class={LIST}>
+      {featured.map(({ url, ...cert }) => (
+        <CertificateItem {...cert} urlId={url} />
+      ))}
+    </ul>
+  )}
+  {rest.length > 0 && (
+    <details class="group/more">
+      <summary class="flex w-fit cursor-pointer list-none items-center gap-x-1 rounded-sm px-2 py-1 text-label text-accent-text [&::-webkit-details-marker]:hidden">
+        <span class="group-open/more:hidden">
+          Show {rest.length} {featured.length > 0 ? 'more' : 'courses'}
+        </span>
+        <span class="hidden group-open/more:inline">Show less</span>
+        <ChevronDown class="size-4 group-open/more:rotate-180" />
+      </summary>
+      <ul class:list={[LIST, 'mt-2']}>
+        {rest.map(({ url, ...cert }) => (
+          <CertificateItem {...cert} urlId={url} />
+        ))}
+      </ul>
+    </details>
+  )}
 </Card>

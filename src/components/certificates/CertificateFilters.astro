@@ -1,0 +1,100 @@
+---
+import { Search } from '@lucide/astro';
+
+import { buttonVariants } from '@/components/ui';
+
+interface Props {
+  categories: string[];
+}
+
+const { categories } = Astro.props;
+---
+
+<!-- Hidden until the script runs: without JavaScript the filters would do nothing -->
+<div data-cert-filters hidden class="flex flex-col gap-y-3">
+  <label class="relative block">
+    <span class="sr-only">Search certificates</span>
+    <Search class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+    <input
+      type="search"
+      data-cert-search
+      placeholder="Search certificates"
+      autocomplete="off"
+      class="h-11 w-full rounded-md border border-input bg-card pr-3 pl-10 text-body"
+    />
+  </label>
+  <div role="group" aria-label="Category" class="flex flex-wrap gap-2">
+    {['All', ...categories].map((category, index) => (
+      <button
+        type="button"
+        data-cert-category={index === 0 ? '' : category}
+        aria-pressed={index === 0 ? 'true' : 'false'}
+        class:list={[
+          buttonVariants({ variant: 'outline', size: 'sm' }),
+          'aria-pressed:border-primary aria-pressed:bg-primary aria-pressed:text-primary-foreground',
+        ]}
+      >
+        {category}
+      </button>
+    ))}
+  </div>
+  <p data-cert-status role="status" class="sr-only"></p>
+</div>
+<p data-cert-empty hidden class="text-body text-muted-foreground">
+  No certificates match your search.
+</p>
+
+<script>
+  const setup = () => {
+    const filters = document.querySelector<HTMLElement>('[data-cert-filters]');
+    if (!filters) return;
+
+    const search = filters.querySelector<HTMLInputElement>('[data-cert-search]')!;
+    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('[data-cert-category]')];
+    const status = filters.querySelector<HTMLElement>('[data-cert-status]')!;
+    const empty = document.querySelector<HTMLElement>('[data-cert-empty]')!;
+    const groups = [...document.querySelectorAll<HTMLElement>('[data-cert-group]')];
+    let category = '';
+
+    const apply = () => {
+      const query = search.value.trim().toLowerCase();
+      let total = 0;
+
+      for (const group of groups) {
+        const inCategory = !category || group.dataset.certGroup === category;
+        let matches = 0;
+        for (const item of group.querySelectorAll<HTMLElement>('[data-cert]')) {
+          item.hidden = !item.dataset.cert!.includes(query);
+          if (inCategory && !item.hidden) matches += 1;
+        }
+        group.hidden = matches === 0;
+        total += matches;
+
+        const more = group.querySelector('details');
+        if (!more) continue;
+        const hasMatch = more.querySelector('[data-cert]:not([hidden])') !== null;
+        more.hidden = !hasMatch;
+        // A search or a picked category unfolds the group, clearing both folds it again
+        more.open = hasMatch && (query !== '' || category !== '');
+      }
+
+      empty.hidden = total > 0;
+      status.textContent = `${total} certificates shown`;
+    };
+
+    search.addEventListener('input', apply);
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        category = button.dataset.certCategory!;
+        for (const other of buttons) {
+          other.setAttribute('aria-pressed', String(other === button));
+        }
+        apply();
+      });
+    }
+    filters.hidden = false;
+  };
+
+  // Runs on the first load and after every view transition
+  document.addEventListener('astro:page-load', setup);
+</script>

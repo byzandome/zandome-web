@@ -1,6 +1,6 @@
 ---
 import AllCertificates from '@/assets/data/certificates.json';
-import { CertificateGroup } from '@/components/certificates';
+import { CertificateFilters, CertificateGroup } from '@/components/certificates';
 import Layout from '@/layouts/Base.astro';
 
 const totalCerts = AllCertificates.reduce((acc, group) => acc + group.items.length, 0);
@@ -15,7 +15,9 @@ const totalCerts = AllCertificates.reduce((acc, group) => acc + group.items.leng
       </p>
     </div>
 
-    <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <CertificateFilters categories={AllCertificates.map((group) => group.category)} />
+
+    <div class="flex flex-col gap-y-6">
       {AllCertificates.map((group) => (
         <CertificateGroup category={group.category} items={group.items} />
       ))}

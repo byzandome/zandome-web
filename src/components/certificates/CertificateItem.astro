@@ -14,12 +14,15 @@ const { name, platform, file, urlId } = Astro.props;
 const officialUrl = urlId ? getCertificateUrl(platform, urlId) : undefined;
 ---
 
-<li class="group flex items-center justify-between gap-x-2 rounded-sm px-2 py-1 text-label font-normal transition-colors duration-(--duration-fast) hover:bg-surface-sunken">
+<li
+  data-cert={`${name} ${platform}`.toLowerCase()}
+  class="group flex items-center justify-between gap-x-3 rounded-sm px-2 py-2.5 text-label font-normal transition-colors duration-(--duration-fast) hover:bg-surface-sunken"
+>
   <a
     href={`/certificates/${file}`}
     target="_blank"
     rel="noopener noreferrer"
-    class="min-w-0 flex-1 truncate group-hover:underline"
+    class="min-w-0 flex-1 group-hover:underline"
   >
     {name}
   </a>

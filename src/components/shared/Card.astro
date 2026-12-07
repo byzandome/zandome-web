@@ -4,11 +4,15 @@ import type { HTMLTag } from 'astro/types';
 type Props = {
   as?: HTMLTag;
   class?: string;
+  [attribute: `data-${string}`]: string | undefined;
 };
 
-const { as: Tag = 'div', class: className } = Astro.props;
+const { as: Tag = 'div', class: className, ...attributes } = Astro.props;
 ---
 
-<Tag class:list={['flex flex-col gap-y-3 rounded-lg border bg-card p-6', className]}>
+<Tag
+  class:list={['flex flex-col gap-y-3 rounded-lg border bg-card p-6', className]}
+  {...attributes}
+>
   <slot />
 </Tag>
