@@ -91,12 +91,12 @@ def favicons():
 
 # name: (eyebrow, headline lines, subtitle lines)
 PAGES = {
-    "home": ("Portfolio", ["Miguel Mendoza"], ["Software Engineering Manager", "Frontend Architecture & Design Systems"]),
-    "projects": ("Selected work", ["Projects"], ["Frontend architecture, design", "systems and migration work."]),
+    "home": ("Portfolio", ["Miguel Mendoza"], ["Frontend Tech Lead", "Frontend Architecture & Design Systems"]),
+    "projects": ("Selected work", ["Projects"], ["Personal projects, with the", "code to back them up."]),
     "certificates": ("Learning", ["Certifications"], ["Frontend, architecture and more."]),
     "cv": ("Curriculum vitae", ["Professional", "career"], ["Miguel Mendoza · Madrid, Spain"]),
-    "cover-letter": ("Miguel Mendoza", ["Cover letter"], ["Software Engineering Manager"]),
-    "cover-letter-es": ("Miguel Mendoza", ["Carta de", "presentación"], ["Software Engineering Manager"]),
+    "cover-letter": ("Miguel Mendoza", ["Cover letter"], ["Frontend Tech Lead"]),
+    "cover-letter-es": ("Miguel Mendoza", ["Carta de", "presentación"], ["Frontend Tech Lead"]),
 }
 
 
