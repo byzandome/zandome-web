@@ -1,5 +1,13 @@
 # zandome-web
 
+## 1.9.0
+
+### Minor Changes
+
+- [#34](https://github.com/byzandome/zandome-web/pull/34) [`2f957eb`](https://github.com/byzandome/zandome-web/commit/2f957ebd919daafa69fafed9c9ac866c2fe33a48) Thanks [@byzandome](https://github.com/byzandome)! - Easter egg: the footer anagram strip spells MENDOZA on hover and moves its modules until they read ZANDOME.
+
+- [#34](https://github.com/byzandome/zandome-web/pull/34) [`2f957eb`](https://github.com/byzandome/zandome-web/commit/2f957ebd919daafa69fafed9c9ac866c2fe33a48) Thanks [@byzandome](https://github.com/byzandome)! - The name on the home page is drawn as lines and then filled on first load.
+
 ## 1.8.0
 
 ### Minor Changes
