@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 import { Picture } from 'astro:assets';
 
 import PictureProfile from '@/assets/images/profile-picture.jpg';
-import { AnagramStrip } from '@/components/shared';
+import { DrawnName } from '@/components/shared';
 import { buttonVariants } from '@/components/ui';
 import Layout from '@/layouts/Base.astro';
 
@@ -17,10 +17,11 @@ const SOCIALS = [
 <Layout title="Miguel Mendoza | Zandome">
   <section class="flex flex-col gap-10 py-10 md:min-h-[70dvh] md:flex-row md:items-center md:py-16">
     <div class="order-2 flex flex-col items-start md:order-1 md:flex-[3]">
-      <AnagramStrip class="mb-6" />
       <h1>
         <span class="mb-3 block eyebrow">Hello there!</span>
-        <span class="block text-h1 lg:text-display">I'm Miguel Mendoza</span>
+        <span class="block text-h1 lg:text-display">
+          I'm <DrawnName />
+        </span>
       </h1>
       <p class="mt-6 text-body-lg text-muted-foreground">
         Frontend Tech Lead. I design frontend systems that scale, put AI agents to work inside

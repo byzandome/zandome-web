@@ -1,5 +1,6 @@
 ---
-// ME·NDO·ZA over ZA·NDO·ME: 2|3|2 modules, the ends swap colours and the middle stays
+// ME·NDO·ZA over ZA·NDO·ME: 2|3|2 modules, the ends swap colours and the middle stays.
+// Hover, tap or focus spells MENDOZA, then moves its modules down until they read ZANDOME.
 type Props = {
   class?: string;
 };
@@ -7,21 +8,218 @@ type Props = {
 const { class: className } = Astro.props;
 
 const SIZE = 10;
-const STEP = 14;
+const STEP_X = 14;
+const STEP_Y = 14;
+const WIDTH = 6 * STEP_X + SIZE;
+const HEIGHT = STEP_Y + SIZE;
+const WORD = 'MENDOZA';
 const ENDS = ['fill-brand', 'fill-teal-500'];
 const MIDDLE = 'fill-input';
 
-const modules = ENDS.flatMap((left, row) =>
-  Array.from({ length: 7 }, (_, column) => ({
-    x: column * STEP,
-    y: row * STEP,
-    fill: column < 2 ? left : column > 4 ? ENDS[1 - row] : MIDDLE,
-  })),
-);
+// Where each ZANDOME module comes from in MENDOZA, and the order it travels in
+const MOVES = [
+  { from: 5, turn: 2 },
+  { from: 6, turn: 2 },
+  { from: 2, turn: 0 },
+  { from: 3, turn: 0 },
+  { from: 4, turn: 0 },
+  { from: 0, turn: 1 },
+  { from: 1, turn: 1 },
+];
+
+const isMiddle = (column: number) => column > 1 && column < 5;
+const fillOf = (column: number) => (isMiddle(column) ? MIDDLE : ENDS[column < 2 ? 0 : 1]);
+const inkOf = (column: number) => (isMiddle(column) ? 'fill-foreground' : 'fill-background');
+
+const top = [...WORD].map((letter, column) => ({ letter, column, x: column * STEP_X }));
+const bottom = MOVES.map(({ from, turn }, column) => ({
+  letter: WORD[from],
+  from,
+  turn,
+  x: column * STEP_X,
+  // Offset back to the MENDOZA module it starts from
+  dx: (from - column) * STEP_X,
+}));
 ---
 
-<svg viewBox="0 0 94 24" width="94" height="24" aria-hidden="true" class={className}>
-  {modules.map(({ x, y, fill }) => (
-    <rect x={x} y={y} width={SIZE} height={SIZE} class={fill} />
-  ))}
-</svg>
+<button
+  type="button"
+  data-anagram
+  aria-label="Mendoza is an anagram of Zandome"
+  class:list={['group relative block h-6 w-[94px] cursor-default data-open:z-10', className]}
+>
+  <svg
+    viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+    width={WIDTH}
+    height={HEIGHT}
+    aria-hidden="true"
+    class="block origin-bottom overflow-visible transition-transform duration-(--duration-slow) ease-standard group-data-open:scale-[1.6]"
+  >
+    {top.map(({ letter, column, x }) => (
+      <g data-flap={letter} data-column={column} class="origin-center transform-fill">
+        <rect x={x} y="0" width={SIZE} height={SIZE} class={fillOf(column)} />
+        <text
+          x={x + SIZE / 2}
+          y={SIZE / 2}
+          text-anchor="middle"
+          dominant-baseline="central"
+          class:list={['font-mono text-[7px] font-bold', inkOf(column)]}
+        />
+      </g>
+    ))}
+    {bottom.map(({ x }) => (
+      <rect
+        x={x + 0.5}
+        y={STEP_Y + 0.5}
+        width={SIZE - 1}
+        height={SIZE - 1}
+        class="fill-none stroke-border"
+      />
+    ))}
+    {bottom.map(({ letter, from, turn, x, dx }) => (
+      <g data-traveller={letter} data-turn={turn} data-dx={dx} data-dy={-STEP_Y}>
+        <rect x={x} y={STEP_Y} width={SIZE} height={SIZE} class={fillOf(from)} />
+        <text
+          x={x + SIZE / 2}
+          y={STEP_Y + SIZE / 2}
+          text-anchor="middle"
+          dominant-baseline="central"
+          class:list={['font-mono text-[7px] font-bold', inkOf(from)]}
+        />
+      </g>
+    ))}
+  </svg>
+</button>
+
+<script>
+  // Listeners live on `document` so they survive ClientRouter navigations
+  const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  const FLIPS = 4;
+  const FLIP_MS = 150;
+  const COLUMN_DELAY_MS = 100;
+  // MENDOZA is spelled first; then NDO drops, ME crosses over and ZA crosses back
+  const TRAVEL_START_MS = [1500, 1950, 2700];
+  const TRAVEL_MS = 700;
+
+  const running = new WeakMap<HTMLElement, Array<() => void>>();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  const randomLetter = () => ALPHABET[Math.floor(Math.random() * ALPHABET.length)];
+
+  function close(strip: HTMLElement) {
+    running.get(strip)?.forEach((stop) => stop());
+    running.delete(strip);
+    delete strip.dataset.open;
+    strip.querySelectorAll('text').forEach((text) => (text.textContent = ''));
+    strip.querySelectorAll<SVGGElement>('[data-traveller]').forEach((tile) => {
+      tile.style.opacity = '';
+    });
+  }
+
+  function flipIn(flap: SVGGElement, stops: Array<() => void>) {
+    const text = flap.querySelector('text');
+    const letter = flap.dataset.flap ?? '';
+    if (!text) return;
+
+    let flip = 0;
+    let timer: number;
+    let animation: Animation | undefined;
+
+    const next = () => {
+      flip += 1;
+      animation = flap.animate(
+        [{ transform: 'scaleY(1)' }, { transform: 'scaleY(0)' }, { transform: 'scaleY(1)' }],
+        { duration: FLIP_MS },
+      );
+      // Swap the letter while the flap is edge-on
+      timer = window.setTimeout(() => {
+        text.textContent = flip === FLIPS ? letter : randomLetter();
+        if (flip < FLIPS) timer = window.setTimeout(next, FLIP_MS / 2);
+      }, FLIP_MS / 2);
+    };
+
+    timer = window.setTimeout(next, Number(flap.dataset.column) * COLUMN_DELAY_MS);
+    stops.push(() => {
+      window.clearTimeout(timer);
+      animation?.cancel();
+    });
+  }
+
+  function travel(tile: SVGGElement, stops: Array<() => void>) {
+    const text = tile.querySelector('text');
+    const { traveller = '', turn, dx, dy } = tile.dataset;
+    if (!text) return;
+
+    let animation: Animation | undefined;
+    tile.style.opacity = '0';
+    const timer = window.setTimeout(() => {
+      tile.style.opacity = '';
+      text.textContent = traveller;
+      animation = tile.animate(
+        [{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'translate(0, 0)' }],
+        { duration: TRAVEL_MS, easing: 'ease-in-out' },
+      );
+    }, TRAVEL_START_MS[Number(turn)]);
+
+    stops.push(() => {
+      window.clearTimeout(timer);
+      animation?.cancel();
+    });
+  }
+
+  function open(strip: HTMLElement) {
+    if ('open' in strip.dataset) return;
+    strip.dataset.open = '';
+
+    const flaps = strip.querySelectorAll<SVGGElement>('[data-flap]');
+    const tiles = strip.querySelectorAll<SVGGElement>('[data-traveller]');
+
+    if (reducedMotion.matches) {
+      [...flaps, ...tiles].forEach((tile) => {
+        const text = tile.querySelector('text');
+        if (text) text.textContent = tile.dataset.flap ?? tile.dataset.traveller ?? '';
+      });
+      return;
+    }
+
+    const stops: Array<() => void> = [];
+    running.set(strip, stops);
+    flaps.forEach((flap) => flipIn(flap, stops));
+    tiles.forEach((tile) => travel(tile, stops));
+  }
+
+  const stripOf = (target: EventTarget | null) =>
+    target instanceof Element ? target.closest<HTMLElement>('[data-anagram]') : null;
+
+  // Mouse: open on enter, close on leave
+  document.addEventListener('pointerover', (event) => {
+    const strip = stripOf(event.target);
+    if (strip && event.pointerType === 'mouse') open(strip);
+  });
+  document.addEventListener('pointerout', (event) => {
+    const strip = stripOf(event.target);
+    if (!strip || event.pointerType !== 'mouse') return;
+    if (event.relatedTarget instanceof Node && strip.contains(event.relatedTarget)) return;
+    close(strip);
+  });
+
+  // Touch and pen: tap toggles, tapping anywhere else closes
+  document.addEventListener('click', (event) => {
+    const { pointerType } = event as PointerEvent;
+    if (pointerType !== 'touch' && pointerType !== 'pen') return;
+    const strip = stripOf(event.target);
+    const wasOpen = strip !== null && 'open' in strip.dataset;
+    document.querySelectorAll<HTMLElement>('[data-anagram][data-open]').forEach(close);
+    if (strip && !wasOpen) open(strip);
+  });
+
+  // Keyboard: visible focus opens, blur closes
+  document.addEventListener('focusin', (event) => {
+    const strip = stripOf(event.target);
+    if (strip?.matches(':focus-visible')) open(strip);
+  });
+  document.addEventListener('focusout', (event) => {
+    const strip = stripOf(event.target);
+    if (strip) close(strip);
+  });
+</script>
