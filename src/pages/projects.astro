@@ -1,9 +1,6 @@
 ---
-import { FolderGit2 } from '@lucide/astro';
-import { Icon } from 'astro-icon/components';
-
-import { Card } from '@/components/shared';
-import { buttonVariants } from '@/components/ui';
+import projects from '@/assets/data/personal-projects.json';
+import { ProjectCard } from '@/components/projects';
 import Layout from '@/layouts/Base.astro';
 ---
 
@@ -15,26 +12,8 @@ import Layout from '@/layouts/Base.astro';
         Personal projects, with the code to back them up.
       </p>
     </div>
-    <Card class="items-center py-16! text-center">
-      <FolderGit2 class="size-10 text-accent-text" aria-hidden="true" />
-      <h2 class="text-h3">Projects coming soon</h2>
-      <p class="max-w-md text-muted-foreground">
-        I am getting my personal projects ready to show here. In the meantime, you can follow my
-        work on GitHub or read about my experience.
-      </p>
-      <div class="mt-3 flex flex-wrap justify-center gap-3">
-        <a
-          href="https://github.com/byzandome"
-          target="_blank"
-          rel="noopener noreferrer"
-          class={buttonVariants()}
-        >
-          <Icon name="mdi:github" size={16} /> Visit my GitHub
-        </a>
-        <a href="/career" class={buttonVariants({ variant: 'secondary' })}>
-          See my career
-        </a>
-      </div>
-    </Card>
+    {projects.map((project) => (
+      <ProjectCard {...project} />
+    ))}
   </div>
 </Layout>

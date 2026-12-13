@@ -1,0 +1,27 @@
+[
+  {
+    "title": "Space",
+    "summary": "A space dashboard on NASA open data that answers what is happening around our planet right now.",
+    "highlights": [
+      "A live 3D globe with day and night, and the week's asteroid close approaches around it.",
+      "Full-disc Earth photos, the Sun's last 30 days of activity and Mars rover photos, in English and Spanish.",
+      "The NASA API key stays in a Vercel function and never reaches the browser."
+    ],
+    "technologies": [
+      "Angular",
+      "TypeScript",
+      "Tailwind CSS",
+      "three.js",
+      "Vitest",
+      "Vercel Functions"
+    ],
+    "url": "https://space.zandome.dev",
+    "repository": "https://github.com/byzandome/space",
+    "image": {
+      "src": "https://space.zandome.dev/og.png",
+      "width": 1200,
+      "height": 630,
+      "alt": "Space: the Earth right now, the asteroids passing by and the rovers on Mars"
+    }
+  }
+]

@@ -1,25 +1,42 @@
 ---
+import { Icon } from 'astro-icon/components';
+
 import Skill from '@/components/curriculum/Skill.astro';
 import Card from '@/components/shared/Card.astro';
+import { buttonVariants } from '@/components/ui';
 
 type Props = {
   title: string;
-  company: string;
-  role: string;
-  period: string;
+  company?: string;
+  role?: string;
+  period?: string;
   summary: string;
   highlights: string[];
   technologies: string[];
+  url?: string;
+  repository?: string;
+  image?: { src: string; alt: string; width: number; height: number };
 };
 
-const { title, company, role, period, summary, highlights, technologies } = Astro.props;
+const { title, company, role, period, summary, highlights, technologies, url, repository, image } =
+  Astro.props;
+
+const meta = [company, role, period].filter(Boolean).join(' · ');
 ---
 
 <Card as="article">
+  {image && (
+    <img
+      src={image.src}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+      decoding="async"
+      class="h-auto w-full rounded-md border"
+    />
+  )}
   <header class="flex flex-col gap-y-1">
-    <p class="eyebrow">
-      {company} · {role} · {period}
-    </p>
+    {meta && <p class="eyebrow">{meta}</p>}
     <h2 class="text-h3">{title}</h2>
   </header>
   <p>{summary}</p>
@@ -33,4 +50,23 @@ const { title, company, role, period, summary, highlights, technologies } = Astr
       <Skill technology={technology} />
     ))}
   </div>
+  {(url || repository) && (
+    <div class="flex flex-wrap gap-3">
+      {url && (
+        <a href={url} target="_blank" rel="noopener noreferrer" class={buttonVariants()}>
+          Visit {title}
+        </a>
+      )}
+      {repository && (
+        <a
+          href={repository}
+          target="_blank"
+          rel="noopener noreferrer"
+          class={buttonVariants({ variant: 'secondary' })}
+        >
+          <Icon name="mdi:github" size={16} /> View code
+        </a>
+      )}
+    </div>
+  )}
 </Card>
