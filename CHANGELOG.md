@@ -1,5 +1,11 @@
 # zandome-web
 
+## 1.8.0
+
+### Minor Changes
+
+- [#32](https://github.com/byzandome/zandome-web/pull/32) [`24a50db`](https://github.com/byzandome/zandome-web/commit/24a50db4c6e32b25329a8ad82b588c96af196ab5) Thanks [@byzandome](https://github.com/byzandome)! - Show Space, the first personal project, on the Projects page.
+
 ## 1.7.0
 
 ### Minor Changes
