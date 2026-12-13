@@ -59,6 +59,12 @@ Hosted on **GitHub Pages** at https://zandome.dev (custom domain via `public/CNA
 - The Dockerfile also has an nginx `production` stage (static serving on port 80 with a healthcheck), but GitHub Pages deploy only uses the `builder` stage.
 - The site footer shows the version from `package.json`.
 
+### Cloudflare Workers (migration in progress)
+
+`deploy-worker.yml` also publishes the site as static assets on the `zandome-web` Worker (`wrangler.jsonc`), with a preview URL per PR. It runs only when the `CLOUDFLARE_DEPLOY` repository variable is `true`. GitHub Pages keeps serving zandome.dev until the domain is moved.
+
+Response headers live in `public/_headers` and redirects in `public/_redirects` (keep them in step with `redirects` in `astro.config.mjs` while both deploys exist). GitHub Pages ignores both files. Try them locally with `bun run build && bunx wrangler dev`.
+
 ## CI
 
 - `ci.yml` (push to `main`, PRs): changeset check (non-blocking, PRs to `main` only), then lint + format + typecheck, then build.
