@@ -1,0 +1,60 @@
+name: Deploy to Cloudflare Workers
+
+# Runs next to the GitHub Pages deploy until zandome.dev points to the Worker.
+# Needs the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets, and the
+# CLOUDFLARE_DEPLOY repository variable set to `true`.
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: 'worker-${{ github.ref }}'
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy Worker
+    # Pull requests from forks get no secrets
+    if: >-
+      vars.CLOUDFLARE_DEPLOY == 'true' &&
+      github.head_ref != 'changeset-release/main' &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v7.0.1
+      - name: Setup Bun environment
+        uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: 1.4.3
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+      - name: Run Build
+        run: bun run build
+        env:
+          # Previews do not count visits
+          CLOUDFLARE_ANALYTICS_TOKEN: ${{ github.event_name != 'pull_request' && secrets.CLOUDFLARE_ANALYTICS_TOKEN || '' }}
+      - name: Deploy
+        if: github.event_name != 'pull_request'
+        run: bunx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      - name: Upload preview
+        if: github.event_name == 'pull_request'
+        run: |
+          bunx wrangler versions upload --preview-alias "pr-${{ github.event.number }}" | tee upload.log
+          grep -i 'preview' upload.log >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

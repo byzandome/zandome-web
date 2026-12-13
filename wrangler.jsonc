@@ -1,0 +1,14 @@
+// Static site on Cloudflare Workers: no server code, only the files in dist/.
+// Headers live in public/_headers and redirects in public/_redirects.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zandome-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  "send_metrics": false,
+}
