@@ -1,5 +1,13 @@
 # zandome-web
 
+## 1.9.1
+
+### Patch Changes
+
+- [#36](https://github.com/byzandome/zandome-web/pull/36) [`e381547`](https://github.com/byzandome/zandome-web/commit/e381547ec30449f6b8fbfc35ffe8f08fa429d316) Thanks [@byzandome](https://github.com/byzandome)! - The home page content enters in sequence on first load, along with the name.
+
+- [#36](https://github.com/byzandome/zandome-web/pull/36) [`e381547`](https://github.com/byzandome/zandome-web/commit/e381547ec30449f6b8fbfc35ffe8f08fa429d316) Thanks [@byzandome](https://github.com/byzandome)! - Preload the fonts so the header does not move while the page loads.
+
 ## 1.9.0
 
 ### Minor Changes
