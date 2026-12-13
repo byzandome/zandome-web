@@ -112,7 +112,19 @@ a:is(:hover, :focus-visible) .logo-facet {
   }
 }
 
-/* Home name: each letter is traced, then filled */
+/* Home text: rises in sequence on first load, in step with the name and the photo */
+html:not([data-intro-done]) .intro-rise {
+  animation: intro-rise 600ms var(--ease-standard) var(--intro-delay, 0ms) both;
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* Home name: faint from the first frame, so it leaves no gap, then traced and filled */
 .drawn-letter {
   fill: currentColor;
   stroke: var(--zd-highlight);
@@ -124,8 +136,8 @@ a:is(:hover, :focus-visible) .logo-facet {
 
 html:not([data-intro-done]) .drawn-letter {
   animation:
-    letter-draw 1.6s ease-in-out var(--delay) both,
-    letter-fill 900ms ease-in calc(var(--delay) + 1.4s) both;
+    letter-draw 900ms ease-in-out var(--delay) both,
+    letter-fill 500ms ease-in calc(var(--delay) + 700ms) both;
 }
 
 @keyframes letter-draw {
@@ -140,7 +152,7 @@ html:not([data-intro-done]) .drawn-letter {
 
 @keyframes letter-fill {
   from {
-    fill-opacity: 0;
+    fill-opacity: 0.15;
     stroke-opacity: 1;
   }
 
@@ -190,6 +202,7 @@ html:not([data-intro-done]) .profile-photo {
 @media (prefers-reduced-motion: reduce) {
   .logo-facet,
   .drawn-letter,
+  .intro-rise,
   .profile-photo {
     animation: none !important;
   }
