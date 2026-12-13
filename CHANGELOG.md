@@ -1,5 +1,11 @@
 # zandome-web
 
+## 1.9.2
+
+### Patch Changes
+
+- [`ca015fb`](https://github.com/byzandome/zandome-web/commit/ca015fb770928df90ec43c5ef3e3d5e64fcf4f67) Thanks [@byzandome](https://github.com/byzandome)! - Add security.txt with the contact for vulnerability reports.
+
 ## 1.9.1
 
 ### Patch Changes
