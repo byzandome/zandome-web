@@ -112,6 +112,44 @@ a:is(:hover, :focus-visible) .logo-facet {
   }
 }
 
+/* Home name: each letter is traced, then filled */
+.drawn-letter {
+  fill: currentColor;
+  stroke: var(--zd-highlight);
+  stroke-opacity: 0;
+  /* Font units, 1000 per em */
+  stroke-width: 14;
+  stroke-dasharray: 1;
+}
+
+html:not([data-intro-done]) .drawn-letter {
+  animation:
+    letter-draw 1.6s ease-in-out var(--delay) both,
+    letter-fill 900ms ease-in calc(var(--delay) + 1.4s) both;
+}
+
+@keyframes letter-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes letter-fill {
+  from {
+    fill-opacity: 0;
+    stroke-opacity: 1;
+  }
+
+  to {
+    fill-opacity: 1;
+    stroke-opacity: 0;
+  }
+}
+
 /* Profile photo: settles in on first load, morphs between Home and Career */
 html:not([data-intro-done]) .profile-photo {
   animation: photo-in 700ms var(--ease-standard) both;
@@ -151,6 +189,7 @@ html:not([data-intro-done]) .profile-photo {
 
 @media (prefers-reduced-motion: reduce) {
   .logo-facet,
+  .drawn-letter,
   .profile-photo {
     animation: none !important;
   }

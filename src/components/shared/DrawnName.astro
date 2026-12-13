@@ -1,0 +1,34 @@
+---
+// The name drawn as lines and then filled, like the old logo intro. Outlines are Poppins SemiBold
+// in font units (1000 per em), so the SVGs are sized in `em` and follow the surrounding text.
+import words from '@/assets/data/name-outline.json';
+
+const ASCENT = 740;
+const DESCENT = 220;
+const LETTER_DELAY_MS = 90;
+
+const lettersBefore = (index: number) =>
+  words.slice(0, index).reduce((total, word) => total + word.letters.length, 0);
+---
+
+<span class="sr-only">{words.map(({ text }) => text).join(' ')}</span>
+{words.map(({ width, letters }, index) => (
+  <Fragment>
+    {index > 0 && ' '}
+    <svg
+      viewBox={`0 ${-ASCENT} ${width} ${ASCENT + DESCENT}`}
+      aria-hidden="true"
+      class="inline-block overflow-visible align-[-0.22em]"
+      style={{ width: `${width / 1000}em`, height: `${(ASCENT + DESCENT) / 1000}em` }}
+    >
+      {letters.map((path, letter) => (
+        <path
+          d={path}
+          pathLength="1"
+          class="drawn-letter"
+          style={`--delay: ${(lettersBefore(index) + letter) * LETTER_DELAY_MS}ms`}
+        />
+      ))}
+    </svg>
+  </Fragment>
+))}

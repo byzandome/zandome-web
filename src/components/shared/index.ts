@@ -1,4 +1,5 @@
 export { default as AnagramStrip } from './AnagramStrip.astro';
+export { default as DrawnName } from './DrawnName.astro';
 export { default as Analytics } from './Analytics.astro';
 export { default as Card } from './Card.astro';
 export { default as Chip } from './Chip.astro';
